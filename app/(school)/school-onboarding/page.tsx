@@ -1,17 +1,17 @@
-import SchoolOnboardingForm from '@/components/dashboard/forms/school/school-onboarding-form';
-import { Card, CardContent } from '@/components/ui/card';
-import React from 'react'
+import SchoolOnboardingForm from "@/components/dashboard/forms/school/school-onboarding-form";
+import { Card, CardContent } from "@/components/ui/card";
+import React from "react";
 
-export default function page() {
+export default function Page() {
   return (
-    <div>
-       <div className="max-w-3xl mx-auto p-16">
-         <Card className="border-t-4 border-blue-600 shadow-lg">
-          <CardContent className="p-6">
-             <SchoolOnboardingForm />
-             </CardContent>
-             </Card>
-       </div>
+    <div className="w-full px-4 py-10 md:px-8 lg:px-16">
+      <div className="max-w-2xl mx-auto">
+        <Card className="border-t-4 border-blue-600 shadow-lg">
+          <CardContent className="p-4 md:p-6">
+            <SchoolOnboardingForm />
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }
