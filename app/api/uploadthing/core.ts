@@ -28,6 +28,12 @@ export const ourFileRouter = {
       return { uploadedBy: "Nels-Frank" };
     }
   ),
+  schoolLogo: f({ image: {maxFileSize: "1MB" } }).onUploadComplete(
+    async ({ metadata, file })=> {
+      console.log("file url", file.url);
+      return { uploadedBy: "Nels-Frank" };
+    }
+  ),
   
   fileUploader: f({
     pdf: {
