@@ -7,7 +7,9 @@ import InfoBanner from "@/components/info-banner";
 
 export default function AdmissionTabs() {
   return (
-    <div className="w-full max-w-6xl mx-auto p-6">
+   
+  <div className="w-full px-4 py-10 md:px-8 lg:px-16">
+    <div className="max-w-4xl mx-auto">
       <Tabs defaultValue="single" className="w-full">
         <TabsList className="grid w-full grid-cols-2 mb-12 h-16 p-2 shadow-xl">
           <TabsTrigger
@@ -41,5 +43,6 @@ export default function AdmissionTabs() {
              </Card>
         </Tabs>
     </div>
+  </div>
   );
 }
