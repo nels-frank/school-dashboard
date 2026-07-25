@@ -44,12 +44,13 @@ export default function SchoolOnboardingForm() {
       setLoading(true);
       data.logo = imageUrl;
       const res = await createSchool(data);
+
       console.log(res)
       setLoading(false);
       toast.success("School Successfully Created");
       reset();
       setImageUrl("/images/logo2.JPG");
-      //router.push("/dashboard/categories");     
+      router.push(`/school-admin/${res.id}?name=${res.name}`);     
     } catch (error) {
       setLoading(false);
       console.log(error);

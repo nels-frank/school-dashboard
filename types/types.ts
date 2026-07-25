@@ -280,3 +280,9 @@ export interface User {
   schoolId?: string | null;
   schoolName?: string | null;
 }
+export type School={
+    id: string;
+    name: string;
+    logo: string | null;
+    slug: string;
+}
