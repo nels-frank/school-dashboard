@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils"
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
 import {
   Tooltip,
   TooltipContent,
@@ -70,19 +70,23 @@ export default function PhoneInput({
     setPhoneNumber(cleanValue);
 
     // Update the hidden input with full phone number
-    const fullNumber = `${selectedCountry.phoneCode}${cleanValue}`;
     register(name).onChange({
-      target: {
-        name,
-        value: fullNumber,
-      },
-    });
+    target: {
+    name,
+    value: cleanValue,
+   },
+   });
   };
 
   const filteredCountries = modifiedCountries.filter((country) =>
     country.label.toLowerCase().includes(searchInput.toLowerCase()) ||
     country.phoneCode.includes(searchInput)
   );
+
+  useEffect(() => {
+    setPhoneCode("+234");
+  }, [setPhoneCode]);
+
 
   return (
     <div>

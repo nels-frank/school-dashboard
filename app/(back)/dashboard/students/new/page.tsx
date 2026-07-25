@@ -4,10 +4,15 @@ import { UserPlus, Users } from "lucide-react";
 import SingleStudentForm from "@/components/dashboard/forms/students/student-form";
 import BulkStudentForm from "@/components/dashboard/forms/students/bulk-student-form";
 import InfoBanner from "@/components/info-banner";
+import { getAllClasses } from "@/actions/classes";
+import { getAllParents } from "@/actions/parents";
+import { getStudentNextSequence } from "@/actions/students";
 
-export default function AdmissionTabs() {
-  return (
-   
+export default async function AdmissionTabs() {
+  const classes = await getAllClasses()||[];
+  const parents = await getAllParents()||[];
+  const nextSequence = await getStudentNextSequence()||0
+  return (  
   <div className="w-full px-4 py-10 md:px-8 lg:px-16">
     <div className="max-w-4xl mx-auto">
       <Tabs defaultValue="single" className="w-full">
@@ -34,7 +39,7 @@ export default function AdmissionTabs() {
                <InfoBanner message="Please Make sure you have already 
                Created the Parent, Class and Stream for this student"
                 type="warning" />
-              <SingleStudentForm />
+              <SingleStudentForm nextSeq ={nextSequence} parents={parents} classes={classes} />
              </TabsContent>
              <TabsContent value="bulk" className="mt-0">
                <BulkStudentForm />

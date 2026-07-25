@@ -10,6 +10,9 @@ import PhoneInput from "../FormInputs/PhoneInput";
 import FormSelectInput from "../FormInputs/FormSelectInput";
 import { countries } from "@/countries";
 import { Select } from "../ui/select";
+import toast from "react-hot-toast";
+import { createContact } from "@/actions/admin";
+
 const removeLeadingZero = (phoneNumber:string) => {
   const numberStr=phoneNumber.toString();
   if (numberStr.startsWith('0')) {
@@ -20,7 +23,6 @@ const removeLeadingZero = (phoneNumber:string) => {
 export type ContactProps = {
   fullName: string;
   email: string;
-  password: string;
   phone: string;
   school: string;
   country: string;
@@ -31,12 +33,8 @@ export type ContactProps = {
   message: string;
 };
 const ContactForm: React.FC = () => {
-const [isLoading, setIsLoading] = useState(false);
-const [phoneCode, setPhoneCode]=useState("");
-const initialCountryLebel = "Uganda";
-const initialCountry = countries.find(
-  (item) => item.label === initialCountryLebel
-);
+const [loading, setLoading] = useState(false);
+const [phoneCode, setPhoneCode]=useState("+234");
 const [selectedCountry, setSelectedCountry] = useState<any>
 (null);
   const {
@@ -47,11 +45,11 @@ const [selectedCountry, setSelectedCountry] = useState<any>
   } = useForm<ContactProps>();
   const roles =[
     {
-      label:"Principal/Leadership/Mgt",
-      value:"Principal",
+      label:"Management",
+      value:"Management",
     },
      {
-      label:"School Administrator",
+      label:"Administrator",
       value:"Administrator",
     },
     {
@@ -59,16 +57,16 @@ const [selectedCountry, setSelectedCountry] = useState<any>
       value:"Headteacher",
     },
     {
-      label:"Teacher/Parent/Student",
-      value:"teacher/parent/student",
+      label:"PTA",
+      value:"PTA",
     },
     {
-      label:"Consultant/Reseller",
-      value:"consultant/reseller",
+      label:"Reseller",
+      value:"Reseller",
     },
      {
       label:"Other",
-      value:"other",
+      value:"Other",
     },
   ];
   const media = [
@@ -86,12 +84,30 @@ const [selectedCountry, setSelectedCountry] = useState<any>
     },
   ];
   const [selectedRole, setSelectedRole] = useState<any>(null);
-  const [selectedMedia, setMedia] = useState<any>(null);     
+  const [selectedMedia, setMedia] = useState<any>(null);
+  //There dropdown selections are pulled to the database    
   async function onSubmit(data: ContactProps) {
     console.log(phoneCode);
-    data.phone = removeLeadingZero(data.phone)
-    const phoneNumber = `${phoneCode}${data.phone}`
-    console.log(data)
+    data.phone = removeLeadingZero(data.phone);
+    data.phone = `${phoneCode}${data.phone}`;
+    data.country = selectedCountry.label;
+    data.role = selectedRole.value;
+    data.media = selectedMedia.value;
+    data.students=Number(data.students);
+    console.log(data);
+       try {
+      setLoading(true);
+      const res = await createContact(data);
+      console.log(res)
+      setLoading(false);
+      toast.success("Your Request has been Successfully Submitted!");
+      reset();
+      //setImageUrl("/placeholder.svg");
+      //router.push("/dashboard/categories");     
+    } catch (error) {
+      setLoading(false);
+      console.log(error);
+    }
   }
  
 const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
@@ -100,7 +116,7 @@ const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Left Column - Contact Options */}
-          <div className="col-span-1 space-y-4">
+          <div className="hidden md:flex md:flex-col space-y-4">
             {/* Sales Contact Card */}
             <div className="bg-green-800 text-white p-6 rounded-2xl">
               <h3 className="font-semibold text-xl mb-2">
@@ -158,7 +174,7 @@ const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("
                         <TextInput
                           label="Your Full Name"
                           register={register}
-                          name="name"
+                          name="fullName"
                           errors={errors}
                           placeholder="Nelson Frank"
                           icon={Text}
@@ -216,6 +232,7 @@ const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("
                           name="students"
                           errors={errors}
                           placeholder="300"
+                          type="Number"
                           icon={User}
                         />
                         </div>
@@ -237,14 +254,14 @@ const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("
                         <TextArea
                           label="Please share with us the key pain points you want to solve"
                           register={register}
-                          name="features"
+                          name="message"
                           errors={errors}
                         />
                         
                         <SubmitButton
                           buttonIcon={Send}
                           title="Submit"
-                          loading={isLoading}
+                          loading={loading}
                           loadingTitle="Sending in please wait..."
                         />
                       </form>

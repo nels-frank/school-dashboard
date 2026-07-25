@@ -1,14 +1,5 @@
 "use client";
  
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
- 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -23,7 +14,12 @@ import PasswordInput from "@/components/FormInputs/PasswordInput";
 import FormSelectInput from "@/components/FormInputs/FormSelectInput";
 import { countries } from "@/countries";
 import PhoneInput from "@/components/FormInputs/PhoneInput";
-import { ContactProps } from "@/components/frontend/contact-us";
+import { Class, Parent } from "@/types/types";
+import { createStudent } from "@/actions/students";
+import RadioInput from "@/components/FormInputs/RadioInput";
+import { generateRegistrationNumber } from "@/lib/generateRegNo";
+import { generateRollNumber } from "@/lib/generateRollNo";
+
 const removeLeadingZero = (phoneNumber:string) => {
   const numberStr=phoneNumber.toString();
   if (numberStr.startsWith('0')) {
@@ -39,106 +35,71 @@ export type SelectOptionProps = {
 type SingleStudentFormProps = {
   editingId?: string | undefined;
   initialData?: any | undefined | null;
+  classes: Class[];
+  parents: Parent[];
+  nextSeq: number
 };
 export type StudentProps={
   name: string;
+  firstName: string;
+  lastName: string;
   email: string;
+  parentId: string;
+  studentType:string;
+  classId: string;
+  streamId: string;
   password: string;
+  phone: string;
+  state: string;
+  BCN: string;
+  nationality: string;
+  religion: string;
+  gender: string;
+  dob: string;
+  rollNo: string;
+  regNo: string;
+  admissionDate: string;
+  address: string;
   imageUrl: string;
 };
+
 export default function SingleStudentForm({
   editingId,
   initialData,
+  classes,
+  parents,
+  nextSeq,
 }: SingleStudentFormProps) {
 
 //Parents
-const parents = [
-  {
-    label:"Nelson Frank",
-    value:"123456",
-  },
-  {
-    label:"John Doe",
-    value:"1233377",
-  },
-  {
-    label:"Allan Smith",
-    value:"12344456",
-  },
-]
+const parentsOptions = parents.map((parent) => {
+  return{
+    label: `${parent.firstName} ${parent.lastName}`,
+    value:parent.id
+  }
+});
 const [selectedParent, setSelectedParent] =
 useState<any>(null);
 
-//Class
-const classes = [
-  {
-    label:"Basic 1",
-    value:"123456",
-  },
-  {
-    label:"Basic 2",
-    value:"1233377",
-  },
-  {
-    label:"Basic 3",
-    value:"12344456",
-  },
-]
+//How to call the created Class from DB
+const classOptions = classes.map((item)=>{
+  return {
+    label:item.title,
+    value: item.id
+  }
+});
 const [selectedClass, setSelectedClass] =
-useState<any>(null);
-//Sections/Streams
-const streams = [
-  {
-    label:"Basic 1 A",
-    value:"123456"
-  },
-  {
-    label:"Basic 1 B",
-    value:"123456"
-  },
-  {
-    label:"Basic 1 C",
-    value:"123456"
-  },
-  {
-    label:"Basic 1 D",
-    value:"123456"
-  },
-
-  {
-    label:"Basic 2 A",
-    value:"1233377"
-  },
-   {
-    label:"Basic 2 B",
-    value:"1233377"
-  },
-   {
-    label:"Basic 2 C",
-    value:"1233377"
-  },
-   {
-    label:"Basic 2 D",
-    value:"1233377"
-  },
-
-  {
-    label:"Basic 3 A",
-    value:"12344456"
-  },
-  {
-    label:"Basic 3 B",
-    value:"12344456"
-  },
-  {
-    label:"Basic 3 C",
-    value:"12344456"
-  },
-  {
-    label:"Basic 3 D",
-    value:"12344456"
-  },
-]
+useState<any>(classOptions);
+const classId = selectedClass.value??""
+const streams =classes.find((item)=>item.id===classId)?.
+streams||[]
+//Pulling Streams From Selected Class
+const streamsOptions = streams.map((item)=>{
+  return{
+    label:item.title,
+    value:item.id
+  }
+})
 const [selectedStream, setSelectedStream] =
 useState<any>(null);
 //Gender
@@ -154,13 +115,7 @@ const genders = [
 ];
 const [selectedGender, setSelectedGender] =
 useState<any>(null);
-//Nationality
-const initialCountryLebel = "Uganda";
-const initialCountry = countries.find(
-  (item) => item.label === initialCountryLebel
-);
-const [selectedNationality, setSelectedNationality] = useState<any>
-(null);
+
 //Religion
 const religions = [
   {
@@ -191,14 +146,36 @@ useState<any>(null);
   const router = useRouter();
  
   const [loading, setLoading] = useState(false);
+  const [phoneCode, setPhoneCode]=useState("+234");
+  const [selectedCountry, setSelectedCountry] = useState<any>
+  (null);
   const initialImage = initialData?.imageUrl || "/images/student.png";
-  const [phoneCode, setPhoneCode]=useState("");
   const [imageUrl, setImageUrl] = useState(initialImage);
+  
+  const studentTypes =[
+    {
+      label:"Private Student",
+      id:"PS"
+    },
+    {
+      label:"Sponsored Student",
+      id:"SS"
+    }
+  ]
  
-  async function saveStudent(data: StudentProps) {
+  async function onSubmit(data: StudentProps) {
     try {
       setLoading(true);
       data.imageUrl = imageUrl;
+      console.log(phoneCode);
+      data.phone = removeLeadingZero(data.phone);
+      data.phone = `${phoneCode}${data.phone}`;
+      data.parentId = selectedParent.value;
+      data.classId = selectedClass.value;
+      data.streamId = selectedStream.value
+      data.nationality = selectedCountry.label;
+      data.religion = selectedReligion.value;
+      data.gender = selectedGender.value;
       console.log(data)
       if (editingId) {
        // await updateCategoryById(editingId, data);
@@ -208,27 +185,27 @@ useState<any>(null);
         //router.push("/dashboard/categories");
         //setImageUrl("/placeholder.svg");
       } else {
-        //await createCategory(data);
-        //setLoading(false);
-        //toast.success("Successfully Created!");
-        //reset();
+        const rollNo = generateRollNumber();
+        const studentType = data.studentType as "PS"|"SS"
+        const regNo = generateRegistrationNumber("BU", studentType,
+        nextSeq);
+        data.rollNo = rollNo;
+        data.regNo = regNo;
+        const res = await createStudent(data);
+        setLoading(false);
+        toast.success("Student Successfully Created!");
+         reset();
         //setImageUrl("/placeholder.svg");
-        //router.push("/dashboard/categories");
+        router.push("/dashboard/students");
       }
     } catch (error) {
       setLoading(false);
       console.log(error);
     }
   }
-  async function onSubmit(data: ContactProps) {
-      console.log(phoneCode);
-      data.phone = removeLeadingZero(data.phone)
-      const phoneNumber = `${phoneCode}${data.phone}`
-      console.log(data)
-    }
- 
+
   return (
-    <form className="" onSubmit={handleSubmit(saveStudent)}>
+    <form className="" onSubmit={handleSubmit(onSubmit)}>
       <FormHeader
         href="/students"
         parent=""
@@ -266,7 +243,7 @@ useState<any>(null);
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
                   <FormSelectInput
                     label="Parent"
-                    options={parents}
+                    options={parentsOptions}
                     option={selectedParent}
                     setOption={setSelectedParent}
                     tooltipText="Add New Parent"
@@ -274,7 +251,7 @@ useState<any>(null);
                     />
                     <FormSelectInput
                     label="Class"
-                    options={classes}
+                    options={classOptions}
                     option={selectedClass}
                     setOption={setSelectedClass}
                     tooltipText="Add New Class"
@@ -282,7 +259,7 @@ useState<any>(null);
                     />
                   <FormSelectInput
                     label="Stream/Section"
-                    options={streams}
+                    options={streamsOptions}
                     option={selectedStream}
                     setOption={setSelectedStream}
                     tooltipText="Add New Stream"
@@ -303,8 +280,8 @@ useState<any>(null);
                   <FormSelectInput
                     label="Nationality"
                     options={countries}
-                    option={selectedNationality}
-                    setOption={setSelectedNationality}
+                    option={selectedCountry}
+                    setOption={setSelectedCountry}
                     />
                   <PasswordInput
                     register={register}
@@ -354,25 +331,7 @@ useState<any>(null);
                     type="date"
                     icon={Calendar}
                   />
-                    <TextInput
-                    register={register}
-                    errors={errors}
-                    label="Roll No."
-                    name="rollNo"
-                    icon={Text}
-                  />
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                   <div className="space-y-3">
-                    <div className="grid gap-3">
-                    <TextInput 
-                    register={register}
-                    errors={errors}
-                    label="Registration No."
-                    name="regNo"
-                    icon={Hash}
-                  />
-                  <TextInput
+                   <TextInput
                     register={register}
                     errors={errors}
                     label="Admission Date"
@@ -380,6 +339,34 @@ useState<any>(null);
                     type="date"
                     icon={Calendar}
                   />
+
+                    {/* <TextInput
+                    register={register}
+                    errors={errors}
+                    label="Roll No."
+                    name="rollNo"
+                    type="number"
+                    icon={Text}
+                  /> */}
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                   <div className="space-y-3">
+                   <div className="grid gap-3">
+                    <RadioInput
+                     radioOptions={studentTypes}
+                     register={register}
+                     label="Student type"
+                     name="studentType"
+                     errors={errors}
+                     />
+                    {/* <TextInput 
+                    register={register}
+                    errors={errors}
+                    label="Registration No."
+                    name="regNo"
+                    icon={Hash}
+                  /> */}
+
                   </div>
                   <div className="grid gap-3">
                   <TextArea

@@ -18,6 +18,7 @@
     label,
     name,
     errors,
+
     }: RadioInputProps) {
     return (
     <div className="grid gap-3 pt-4">

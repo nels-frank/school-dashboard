@@ -11,11 +11,12 @@ import Logo from "@/components/logo";
 import PasswordInput from "@/components/FormInputs/PasswordInput";
 import { Lock, LogIn, Mail } from "lucide-react";
 import SubmitButton from "@/components/FormInputs/SubmitButton";
-export type RegisterInputProps = {
-  fullName: string;
+import { loginUser } from "@/actions/auth";
+import { useUserSession } from "@/store/auth";
+import { User } from "@/types/types";
+export type LoginInputProps = {
   email: string;
   password: string;
-  phone: string;
 };
 export default function Login() {
   const [isLoading, setIsLoading] = useState(false);
@@ -24,10 +25,27 @@ export default function Login() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<RegisterInputProps>();
+  } = useForm<LoginInputProps>();
+  const {setUser} = useUserSession();
   const router = useRouter();
-  async function onSubmit(data: RegisterInputProps) {
-    console.log(data);
+  async function onSubmit(data: LoginInputProps) {
+    try{
+      setIsLoading(true)
+      const sessionData = await loginUser(data);
+      setUser(sessionData?.user as User);
+      //Save the Data in Zustand
+      const role = sessionData?.user.role
+      //Route the User according to the role
+      setIsLoading(false);
+      if(role==="SUPER_ADMIN"){
+        router.push("/school-onboarding");
+      }else{
+        router.push("/dashboard")
+      }
+    } catch (error) {
+      setIsLoading(false)
+      console.log(error);
+    }
   }
   return (
     <div className="w-full lg:grid h-screen lg:min-h-[600px] lg:grid-cols-2 relative ">

@@ -1,4 +1,5 @@
 "use client";
+
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -8,13 +9,14 @@ import TextInput from "@/components/FormInputs/TextInput";
 import TextArea from "@/components/FormInputs/TextAreaInput";
 import ImageInput from "@/components/FormInputs/ImageInput";
 import toast from "react-hot-toast";
-import { Calendar, IdCard, Lock, Mail, Phone, Text } from "lucide-react";
+import { Calendar, IdCard, Lock, Phone, Text } from "lucide-react";
 import PasswordInput from "@/components/FormInputs/PasswordInput";
 import FormSelectInput from "@/components/FormInputs/FormSelectInput";
 import { countries } from "@/countries";
-import { ContactProps } from "@/components/frontend/contact-us";
 import PhoneInput from "@/components/FormInputs/PhoneInput";
 import { FaWhatsapp } from "react-icons/fa";
+import { createParent } from "@/actions/parents";
+
 const removeLeadingZero = (phoneNumber:string) => {
   const numberStr=phoneNumber.toString();
   if (numberStr.startsWith('0')) {
@@ -32,8 +34,21 @@ type SingleStudentFormProps = {
   initialData?: any | undefined | null;
 };
 export type ParentProps={
-  name: string;
+  title: string;
+  firstName: string;
+  lastName: string;
+  relationship: string;
+  NIN: string;
+  gender: string;
+  dob: string;
+  phone: string;
+  nationality: string;
+  state: string;
   email: string;
+  whatsapNo: string;
+  contactMethod: string;
+  occupation: string;
+  address: string;
   password: string;
   imageUrl: string;
 };
@@ -62,9 +77,8 @@ const relationships = [
   },
 ];
 const [selectedRelationship, setSelectedRelationship] =
-useState<any>(relationships[1]);
- const [phoneCode, setPhoneCode]=useState("");
-
+useState<any>(null);
+ 
 //Titles
 const titles = [
   {
@@ -120,61 +134,7 @@ const contactMethods = [
 ];
 const [selectedMethod, setSelectedMethod] =
 useState<any>(null);
-//Sections/Streams
-const streams = [
-  {
-    label:"Basic 1 A",
-    value:"123456"
-  },
-  {
-    label:"Basic 1 B",
-    value:"123456"
-  },
-  {
-    label:"Basic 1 C",
-    value:"123456"
-  },
-  {
-    label:"Basic 1 D",
-    value:"123456"
-  },
 
-  {
-    label:"Basic 2 A",
-    value:"1233377"
-  },
-   {
-    label:"Basic 2 B",
-    value:"1233377"
-  },
-   {
-    label:"Basic 2 C",
-    value:"1233377"
-  },
-   {
-    label:"Basic 2 D",
-    value:"1233377"
-  },
-
-  {
-    label:"Basic 3 A",
-    value:"12344456"
-  },
-  {
-    label:"Basic 3 B",
-    value:"12344456"
-  },
-  {
-    label:"Basic 3 C",
-    value:"12344456"
-  },
-  {
-    label:"Basic 3 D",
-    value:"12344456"
-  },
-];
-const [selectedStream, setSelectedStream] =
-useState<any>(null);
 //Gender
 const genders = [
   {
@@ -188,51 +148,40 @@ const genders = [
 ];
 const [selectedGender, setSelectedGender] =
 useState<any>(null);
-//Nationality
-const initialCountryLebel = "Uganda";
-const initialCountry = countries.find(
-  (item) => item.label === initialCountryLebel
-);
-const [selectedNationality, setSelectedNationality] = useState<any>
-(null);
-//Religion
-const religions = [
-  {
-    label:"Catholic",
-    value:"catholic",
-  },
-  {
-    label:"Protestant",
-    value:"protestant",
-  },
-  {
-    label:"Islam",
-    value:"Islam",
-  },
-];
-const [selectedReligion, setSelectedReligion] =
-useState<any>(null);
-  const {
+
+const {
     register,
     handleSubmit,
     reset,
     formState: { errors },
   } = useForm<ParentProps>({
     defaultValues: {
-     name: "",
+     firstName: "",
     },
   });
   const router = useRouter();
  
   const [loading, setLoading] = useState(false);
+  const [phoneCode, setPhoneCode]=useState("+234");
+  const [selectedCountry, setSelectedCountry] = useState<any>
+  (null);
   const initialImage = initialData?.imageUrl || "/images/student.png";
   const [imageUrl, setImageUrl] = useState(initialImage);
  
-  async function saveStudent(data: ParentProps) {
+  async function onSubmit(data: ParentProps) {
     try {
       setLoading(true);
       data.imageUrl = imageUrl;
-      console.log(data)
+      console.log(phoneCode);
+      data.phone = removeLeadingZero(data.phone);
+      data.whatsapNo = removeLeadingZero(data.whatsapNo);
+      data.phone = `${phoneCode}${data.phone}`;
+      data.whatsapNo=`${phoneCode}${data.whatsapNo}`;
+      data.nationality = selectedCountry.label;
+      data.title = selectedTitle.value;
+      data.relationship = selectedRelationship.value;
+      data.gender = selectedGender.value;
+      data.contactMethod = selectedMethod.value;
       if (editingId) {
        // await updateCategoryById(editingId, data);
         //setLoading(false);
@@ -241,27 +190,21 @@ useState<any>(null);
         //router.push("/dashboard/categories");
         //setImageUrl("/placeholder.svg");
       } else {
-        //await createCategory(data);
-        //setLoading(false);
-        //toast.success("Successfully Created!");
-        //reset();
-        //setImageUrl("/placeholder.svg");
-        //router.push("/dashboard/categories");
+        const res = await createParent(data);
+        setLoading(false);
+        toast.success("Parent Successfully Created!");
+        reset();
+        //setImageUrl("/images/student.png");
+        router.push("/dashboard/users/parents");
       }
     } catch (error) {
       setLoading(false);
       console.log(error);
     }
   }
-  async function onSubmit(data: ContactProps) {
-        console.log(phoneCode);
-        data.phone = removeLeadingZero(data.phone)
-        const phoneNumber = `${phoneCode}${data.phone}`
-        console.log(data)
-      }
 
   return (
-    <form className="" onSubmit={handleSubmit(saveStudent)}>
+    <form className="" onSubmit={handleSubmit(onSubmit)}>
       <FormHeader
         href="/parents"
         parent="users"
@@ -338,8 +281,8 @@ useState<any>(null);
                   <FormSelectInput
                     label="Nationality"
                     options={countries}
-                    option={selectedNationality}
-                    setOption={setSelectedNationality}
+                    option={selectedCountry}
+                    setOption={setSelectedCountry}
                     />
                 </div>
                   <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">     
@@ -377,6 +320,7 @@ useState<any>(null);
                     options={contactMethods}
                     option={selectedMethod}
                     setOption={setSelectedMethod}
+                    isRequired={true}
                     />
                   <TextInput
                     register={register}

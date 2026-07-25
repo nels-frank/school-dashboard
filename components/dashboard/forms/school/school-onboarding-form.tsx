@@ -1,21 +1,15 @@
 "use client";
+
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import FormHeader from "../FormHeader";
-import FormFooter from "../FormFooter";
 import TextInput from "@/components/FormInputs/TextInput";
-import TextArea from "@/components/FormInputs/TextAreaInput";
 import ImageInput from "@/components/FormInputs/ImageInput";
 import toast from "react-hot-toast";
-import { Calendar, IdCard, Lock, Mail, Phone, Send, Text } from "lucide-react";
-import PasswordInput from "@/components/FormInputs/PasswordInput";
-import FormSelectInput from "@/components/FormInputs/FormSelectInput";
-import { countries } from "@/countries";
-import { ContactProps } from "@/components/frontend/contact-us";
-import PhoneInput from "@/components/FormInputs/PhoneInput";
-import { FaWhatsapp } from "react-icons/fa";
+import { Send, Text } from "lucide-react";
 import SubmitButton from "@/components/FormInputs/SubmitButton";
+import { createSchool } from "@/actions/schools";
+
 const removeLeadingZero = (phoneNumber:string) => {
   const numberStr=phoneNumber.toString();
   if (numberStr.startsWith('0')) {
@@ -24,40 +18,37 @@ const removeLeadingZero = (phoneNumber:string) => {
   return numberStr;
 };
  
-export type ParentProps={
+export type SchoolProps={
   name: string;
-  email: string;
-  password: string;
-  imageUrl: string;
+  logo: string
 };
-export default function SchoolOnboardingForm() {
 
+export default function SchoolOnboardingForm() {
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ParentProps>({
+  } = useForm<SchoolProps>({
     defaultValues: {
      name: "",
     },
   });
   const router = useRouter();
- 
   const [loading, setLoading] = useState(false);
   const initialImage = "/images/logo2.JPG";
   const [imageUrl, setImageUrl] = useState(initialImage);
  
-  async function saveStudent(data: ParentProps) {
+  async function saveSchool(data: SchoolProps) {
     try {
       setLoading(true);
-      data.imageUrl = imageUrl;
-      console.log(data);
-      //await createCategory(data);
-      //setLoading(false);
-      //toast.success("Successfully Created");
-      //reset();
-      //setImageUrl("/placeholder.svg");
+      data.logo = imageUrl;
+      const res = await createSchool(data);
+      console.log(res)
+      setLoading(false);
+      toast.success("School Successfully Created");
+      reset();
+      setImageUrl("/images/logo2.JPG");
       //router.push("/dashboard/categories");     
     } catch (error) {
       setLoading(false);
@@ -66,7 +57,7 @@ export default function SchoolOnboardingForm() {
   }
 
   return (
-    <form className="" onSubmit={handleSubmit(saveStudent)}>
+    <form className="" onSubmit={handleSubmit(saveSchool)}>
       <div className="text-center">
       <h2 className="scroll-m-20 text-2xl font-extrabold tracking-tight lg:text-3xl">
       Welcome to SchoolPro
@@ -79,7 +70,7 @@ export default function SchoolOnboardingForm() {
           <div className="lg:col-span-12 col-span-full space-y-3">
              <div className="grid gap-6">
                 <div className="grid gap-3">                  
-                     <TextInput
+                  <TextInput
                     register={register}
                     errors={errors}
                     label="School Name"

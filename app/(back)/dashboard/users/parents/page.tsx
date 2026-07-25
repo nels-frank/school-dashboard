@@ -1,15 +1,22 @@
-import { Card, CardContent } from "@/components/ui/card";
-import ParentForm from "@/components/dashboard/forms/users/parent-form";
-
-export default function AdmissionTabs() {
+import React from "react";
+import { columns } from "./columns";
+import DataTable from "@/components/DataTableComponents/DataTable";
+import TableHeader from "@/components/dashboard/Tables/TableHeader";
+import { getAllParents } from "@/actions/parents";
+ 
+export default async function page() {
+  const parents = (await getAllParents()) || [];
   return (
-       <div className="w-full px-4 py-10 md:px-8 lg:px-16">
-          <div className="max-w-4xl mx-auto">
-            <Card className="border-t-4 border-blue-600 shadow-lg">
-              <CardContent className="p-6">
-              <ParentForm />
-             </CardContent>
-        </Card>
+    <div className="p-8">
+      <TableHeader
+        title="Parents"
+        linkTitle="Add Parent"
+        href="/dashboard/users/parents/new"
+        data={parents}
+        model="parent"
+      />
+      <div className="py-8">
+        <DataTable data={parents} columns={columns} />
       </div>
     </div>
   );
