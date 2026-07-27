@@ -1,4 +1,4 @@
-"use server"
+"use server";
 
 import { User } from "@/types/types";
 import { api } from "./api";
@@ -9,18 +9,24 @@ export async function loginUser(data: { email: string; password: string }) {
     const response = await api.post("/login", data);
     const { user, accessToken, refreshToken } = response.data.data;
     const userData = response.data.data;
+    if (!userData || !userData.user) {
+      throw new Error("Invalid email or password");
+    }
     await createServerSession(userData);
-    return response.data.data as SessionData;
-  } catch (error) {
-    console.log(error);
+    return userData as SessionData;
+  } catch (error: any) {
+    throw new Error(
+      error?.response?.data?.error || "Invalid email or password"
+    );
   }
 }
+
 // Session data schema
 interface SessionData {
   user: User;
   accessToken: string;
   refreshToken: string;
-};
+}
 
 // Server action to create user session
 export async function createServerSession(

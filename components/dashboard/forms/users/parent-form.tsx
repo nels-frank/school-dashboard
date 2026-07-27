@@ -172,7 +172,7 @@ const {
     try {
       setLoading(true);
       data.imageUrl = imageUrl;
-      console.log(phoneCode);
+      //console.log(phoneCode);
       data.phone = removeLeadingZero(data.phone);
       data.whatsapNo = removeLeadingZero(data.whatsapNo);
       data.phone = `${phoneCode}${data.phone}`;

@@ -49,7 +49,7 @@ export default function SchoolOnboardingForm() {
       setLoading(false);
       toast.success("School Successfully Created");
       reset();
-      setImageUrl("/images/logo2.JPG");
+     // setImageUrl("/images/logo2.JPG");
       router.push(`/school-admin/${res.id}?name=${res.name}`);     
     } catch (error) {
       setLoading(false);
@@ -82,7 +82,8 @@ export default function SchoolOnboardingForm() {
 
                   <div className="grid">
                     <ImageInput
-                      title="Customise your School Logo"
+                      title="Customise your School Logo within 
+                      (764px x 216px)"
                       imageUrl={imageUrl}
                       setImageUrl={setImageUrl}
                       endpoint="schoolLogo"

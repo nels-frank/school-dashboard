@@ -13,7 +13,9 @@ import { Lock, LogIn, Mail } from "lucide-react";
 import SubmitButton from "@/components/FormInputs/SubmitButton";
 import { loginUser } from "@/actions/auth";
 import { useUserSession } from "@/store/auth";
-import { User } from "@/types/types";
+import { School, User } from "@/types/types";
+import { getSchoolById } from "@/actions/schools";
+import useSchoolStore from "@/store/school";
 export type LoginInputProps = {
   email: string;
   password: string;
@@ -27,17 +29,21 @@ export default function Login() {
     formState: { errors },
   } = useForm<LoginInputProps>();
   const {setUser} = useUserSession();
+  const {setSchool} = useSchoolStore();
   const router = useRouter();
   async function onSubmit(data: LoginInputProps) {
     try{
       setIsLoading(true)
       const sessionData = await loginUser(data);
-      setUser(sessionData?.user as User);
+      const role = sessionData?.user.role;
+      //Fetch the school
+      const school = await getSchoolById(sessionData?.user.schoolId);
+      setSchool(school as School);
       //Save the Data in Zustand
-      const role = sessionData?.user.role
+      setUser(sessionData?.user as User);
       //Route the User according to the role
       setIsLoading(false);
-      if(role==="SUPER_ADMIN"){
+      if(role==="SUPER_ADMIN") {
         router.push("/school-onboarding");
       }else{
         router.push("/dashboard")
