@@ -27,18 +27,18 @@ export async function deleteSubject(id:string) {
     }
 }
 
-export async function getAllSubjects() {
+export async function getAllSubjects(schoolId:string) {
    try {
-     const response = await api.get("/subjects");
+     const response = await api.get(`/subjects/school/${schoolId}`);
      const subjects = response.data
      return subjects as Subject[];
    } catch (error) {
      console.log(error)
    }
 }
-export async function getBriefSubjects() {
+export async function getBriefSubjects(schoolId: string) {
    try {
-     const response = await api.get("/subjects/brief");
+     const response = await api.get(`/subjects/brief/${schoolId}`);
      const subjectsBrief = response.data
      return subjectsBrief as SubjectBrief[];
    } catch (error) {

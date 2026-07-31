@@ -14,11 +14,12 @@ import PasswordInput from "@/components/FormInputs/PasswordInput";
 import FormSelectInput from "@/components/FormInputs/FormSelectInput";
 import { countries } from "@/countries";
 import PhoneInput from "@/components/FormInputs/PhoneInput";
-import { Class, Parent } from "@/types/types";
+import { Class, Parent, StudentProps } from "@/types/types";
 import { createStudent } from "@/actions/students";
 import RadioInput from "@/components/FormInputs/RadioInput";
 import { generateRegistrationNumber } from "@/lib/generateRegNo";
 import { generateRollNumber } from "@/lib/generateRollNo";
+import useSchoolStore from "@/store/school";
 
 const removeLeadingZero = (phoneNumber:string) => {
   const numberStr=phoneNumber.toString();
@@ -38,29 +39,6 @@ type SingleStudentFormProps = {
   classes: Class[];
   parents: Parent[];
   nextSeq: number
-};
-export type StudentProps={
-  name: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-  parentId: string;
-  studentType:string;
-  classId: string;
-  streamId: string;
-  password: string;
-  phone: string;
-  state: string;
-  BCN: string;
-  nationality: string;
-  religion: string;
-  gender: string;
-  dob: string;
-  rollNo: string;
-  regNo: string;
-  admissionDate: string;
-  address: string;
-  imageUrl: string;
 };
 
 export default function SingleStudentForm({
@@ -163,11 +141,15 @@ useState<any>(null);
     }
   ]
  
+  const {school} = useSchoolStore();
   async function onSubmit(data: StudentProps) {
+    
     try {
       setLoading(true);
+      data.schoolId = school?.id ?? "";
+      data.schoolName = school?.name ?? "";
       data.imageUrl = imageUrl;
-      console.log(phoneCode);
+      //console.log(phoneCode);
       data.phone = removeLeadingZero(data.phone);
       data.phone = `${phoneCode}${data.phone}`;
       data.parentId = selectedParent.value;

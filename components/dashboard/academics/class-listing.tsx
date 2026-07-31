@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ChevronLeft, Edit2, Trash2, GraduationCap, Users, Plus } from "lucide-react"
+import { ChevronLeft, Edit2, Trash2, GraduationCap, Users, Plus, BookOpen } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -66,9 +66,9 @@ const sections: Record<number, Section[]> = {
   ],
 }
 
-export default function ClassListing({classes}:{classes:Class []}) {
-  const [selectedClass, setSelectedClass] = React.
-  useState<string>("");
+export default function ClassListing({ classes }: {classes: Class[] }) {
+   const [selectedClass, setSelectedClass] = React.
+   useState<string>("");
   //Find Streams when class is selected
   const streams = classes.
   find((c) => c.id === selectedClass)
@@ -89,7 +89,9 @@ export default function ClassListing({classes}:{classes:Class []}) {
           <ClassForm />                
           </div>
 
-        <div className="px-4 py-2">
+          {classes.length>0 ?(
+        <>
+         <div className="px-4 py-2">
           <Input
             placeholder="Search classes..."
             className="h-9"
@@ -158,8 +160,18 @@ export default function ClassListing({classes}:{classes:Class []}) {
   </div>
 ))}
 </div>
-</ScrollArea>
-</div>
+        </ScrollArea>
+          </>
+          ):(
+        <div className="text-center">
+        <BookOpen className="h-12 w-12 ml-28" />
+        <h2 className="text-xl font-bold">No Classes Found</h2>
+        <p className="text-xl font-semi-bold">
+          Create your first classs to get started.
+        </p>
+        </div>
+          )}
+        </div>
 
       {/* Main Content */}
       {selectedClass ? (

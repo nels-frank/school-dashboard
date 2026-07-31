@@ -1,12 +1,9 @@
 "use server"
 
-import { ParentProps } from "@/components/dashboard/forms/users/parent-form";
 import axios from "axios";
 import { api } from "./api";
-import { Contact, Parent, Student } from "@/types/types";
-import { StudentProps } from "@/components/dashboard/forms/students/student-form";
+import { Student, StudentProps } from "@/types/types";
 import { revalidatePath } from "next/cache";
-
 
 export async function createStudent(data: StudentProps) {
     try {
@@ -30,9 +27,9 @@ export async function deleteStudent(id:string) {
     }
 }
 
-export async function getAllStudents() {
+export async function getAllStudents(schoolId:string) {
    try {
-     const response = await api.get("/students");
+     const response = await api.get(`/students/school/${schoolId}`);
      const students = response.data
      return students as Student[];
    } catch (error) {
@@ -40,9 +37,9 @@ export async function getAllStudents() {
    }
 
 }
-export async function getStudentNextSequence() {
+export async function getStudentNextSequence(schoolId: string) {
    try {
-     const response = await api.get("/students/seq");
+     const response = await api.get(`/students/seq/${schoolId}`);
      const nextSeq = response.data
      return nextSeq as number;
    } catch (error) {

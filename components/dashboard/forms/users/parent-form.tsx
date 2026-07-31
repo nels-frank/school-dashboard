@@ -16,6 +16,8 @@ import { countries } from "@/countries";
 import PhoneInput from "@/components/FormInputs/PhoneInput";
 import { FaWhatsapp } from "react-icons/fa";
 import { createParent } from "@/actions/parents";
+import useSchoolStore from "@/store/school";
+import { ParentProps } from "@/types/types";
 
 const removeLeadingZero = (phoneNumber:string) => {
   const numberStr=phoneNumber.toString();
@@ -32,25 +34,6 @@ export type SelectOptionProps = {
 type SingleStudentFormProps = {
   editingId?: string | undefined;
   initialData?: any | undefined | null;
-};
-export type ParentProps={
-  title: string;
-  firstName: string;
-  lastName: string;
-  relationship: string;
-  NIN: string;
-  gender: string;
-  dob: string;
-  phone: string;
-  nationality: string;
-  state: string;
-  email: string;
-  whatsapNo: string;
-  contactMethod: string;
-  occupation: string;
-  address: string;
-  password: string;
-  imageUrl: string;
 };
 export default function ParentForm({
   editingId,
@@ -167,8 +150,11 @@ const {
   (null);
   const initialImage = initialData?.imageUrl || "/images/student.png";
   const [imageUrl, setImageUrl] = useState(initialImage);
- 
+  
+  const {school} = useSchoolStore();
   async function onSubmit(data: ParentProps) {
+    data.schoolId = school?.id ?? "";
+    data.schoolName = school?.name ?? "";
     try {
       setLoading(true);
       data.imageUrl = imageUrl;

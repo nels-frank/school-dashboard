@@ -27,18 +27,18 @@ export async function deleteDepartment(id:string) {
     }
 }
 
-export async function getAllDepartments() {
+export async function getAllDepartments(schoolId:string) {
    try {
-     const response = await api.get("/departments");
-     const departments = response.data
+     const response = await api.get(`/departments/school/${schoolId}`);
+     const departments = response.data;
      return departments as Department[];
    } catch (error) {
      console.log(error)
    }
 }
-export async function getBriefDepartments() {
+export async function getBriefDepartments(schoolId:string) {
    try {
-     const response = await api.get("/departments/brief");
+     const response = await api.get(`/departments/brief/${schoolId}`);
      const departmentsBrief = response.data
      return departmentsBrief as DepartmentBrief[];
    } catch (error) {

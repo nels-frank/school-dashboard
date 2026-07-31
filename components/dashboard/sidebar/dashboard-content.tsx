@@ -7,6 +7,8 @@ import {
   Users,
   Calendar,
   TrendingUp,
+  Clock,
+  LayoutGrid,
 } from "lucide-react";
 import {
   Bar,
@@ -25,6 +27,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getServerUser } from "@/actions/auth";
 import { WelcomeBanner } from "@/components/dashboard/welcome-message";
 import { redirect } from "next/navigation";
+import { Analytics } from "@/actions/analytics";
+import { title } from "process";
 
 const attendanceData = [
   { name: "Mon", value: 92 },
@@ -72,83 +76,70 @@ const upcomingEvents = [
   },
 ];
 
-export default function DashboardContent() {  
+export default function DashboardContent({analytics}:{
+  analytics: Analytics[];
+}) { 
+  const colors = [
+    "bg-blue-400",
+    "bg-teal-500",
+    "bg-green-400",
+    "bg-orange-400"
+  ]; 
 return (
-    <div className="space-y-6">
+  <div className="space-y-6">
+    {analytics.length > 0 && (
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card className="border-slate-200">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-slate-700">
-              Total Students
-            </CardTitle>
-            <Users className="h-4 w-4 text-blue-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-slate-900">620</div>
-            <Button
-              variant="link"
-              className="px-0 text-xs text-slate-500 hover:text-blue-600"
-            >
-              View Details
-            </Button>
-          </CardContent>
-        </Card>
+        {analytics.map((item, i) => {
+          const color=colors[i % colors.length]
+          return(
+            <Card key={i} className="relative overflow-hidden hover:shadow-md transition-shadow">
+              <CardContent className="p-4">
+                <div className="flex justify-between items-start">
+                  <div>
+                  <p className="text-sm text-muted-foreground mb-1">
+                    {item.title}
+                  </p>
+                  <p className="text-2xl font-semibold tracking-tight">
+                    {item.count.toLocaleString()}
+                  </p>
+                </div>
+                <div className={`${color} bg-opacity-10 p-2 rounded-full`}>
+                  <LayoutGrid className={`h-4 w-4 ${color.replace("bg-", "text-")}`} />
+                </div>
+                </div>
+                <button className="mt-3 text-sm font-medium 
+                text-blue-500 hover:text-blue-600 
+                transition-colors cursor-pointer">
+                  View details ➜
+                </button>
+              </CardContent>
+            </Card>
+        //   <Card key={i}
+        //     className="border-slate-200">
+        //   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+        //     <CardTitle className="text-sm font-medium text-slate-700">
+        //       {/* Total Students Fetch */}
+        //       {item.title}
+        //     </CardTitle>
+        //     <Users className="h-4 w-4 text-blue-500" />
+        //   </CardHeader>
+        //   <CardContent>
+        //     {/* Total Students counts */}
+        //     <div className="text-2xl font-bold text-slate-900">{item.
+        //     count.toLocaleString()}</div>
+        //     <Button
+        //       variant="link"
+        //       className="px-0 text-xs text-slate-500 hover:text-blue-600"
+        //     >
+        //       View Details
+        //     </Button>
+        //   </CardContent>
+        // </Card>
+          );
 
-        <Card className="border-slate-200">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-slate-700">
-              Active Classes
-            </CardTitle>
-            <BookOpen className="h-4 w-4 text-green-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-slate-900">24</div>
-            <Button
-              variant="link"
-              className="px-0 text-xs text-slate-500 hover:text-green-600"
-            >
-              View Details
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card className="border-slate-200">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-slate-700">
-              Avg. Attendance
-            </CardTitle>
-            <Calendar className="h-4 w-4 text-orange-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-slate-900">91%</div>
-            <Button
-              variant="link"
-              className="px-0 text-xs text-slate-500 hover:text-orange-600"
-            >
-              View Details
-            </Button>
-          </CardContent>
-        </Card>
-
-        <Card className="border-slate-200">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium text-slate-700">
-              Faculty Members
-            </CardTitle>
-            <TrendingUp className="h-4 w-4 text-purple-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-slate-900">48</div>
-            <Button
-              variant="link"
-              className="px-0 text-xs text-slate-500 hover:text-purple-600"
-            >
-              View Details
-            </Button>
-          </CardContent>
-        </Card>
+        })}
       </div>
-
+    )}
       <div className="grid gap-4 md:grid-cols-2">
         <Card className="border-slate-200">
           <CardHeader className="flex flex-row items-center justify-between space-y-0">
@@ -160,7 +151,7 @@ return (
                 Mon 1st - Sun 7th Nov
               </p>
             </div>
-            <Button variant="ghost" className="h-8 text-xs">
+            <Button variant="ghost" className="h-8 text-xs cursor-pointer">
               View All
               <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
@@ -270,7 +261,7 @@ return (
                   Announcements
                 </TabsTrigger>
               </TabsList>
-              <Button variant="ghost" className="h-8 text-xs">
+              <Button variant="ghost" className="h-8 text-xs cursor-pointer">
                 View All
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
@@ -303,7 +294,7 @@ return (
                       </div>
                     </div>
                   </div>
-                  <Button variant="outline" size="sm" className="w-full sm:w-auto">
+                  <Button variant="outline" size="sm" className="w-full sm:w-auto cursor-pointer">
                     Details
                   </Button>
                 </div>

@@ -1,3 +1,4 @@
+import { getServerSchool } from '@/actions/auth';
 import { getBriefClasses } from '@/actions/classes';
 import { getBriefDepartments } from '@/actions/department';
 import { getBriefSubjects } from '@/actions/subjects';
@@ -7,9 +8,10 @@ import React from 'react'
 
 export default async function page() {
   //classes
-  const classesData = await getBriefClasses()||[]
-  const subjectsData = await getBriefSubjects()||[]
-  const departmentsData = await getBriefDepartments()||[]
+  const school = await getServerSchool();
+  const classesData = (await getBriefClasses(school?.id ?? "")) || [];
+  const subjectsData = (await getBriefSubjects(school?.id ?? "")) || [];
+  const departmentsData = (await getBriefDepartments(school?.id ?? "")) || [];
   
   const classes =  classesData.map((item)=>{
   return {

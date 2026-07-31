@@ -24,6 +24,7 @@ import SubmitButton from "@/components/FormInputs/SubmitButton";
 import { DepartmentCreateProps } from "@/types/types";
 import { createDepartment } from "@/actions/department";
 import { useRouter } from "next/navigation";
+import useSchoolStore from "@/store/school";
  
 export type DepartmentProps={
     name: string
@@ -50,9 +51,11 @@ export default function DepartmentForm({
  
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const {school} = useSchoolStore();
  
   async function saveDepartment(data: DepartmentCreateProps) {
     //data.userId = userId;
+     data.schoolId = school?.id?? "";
     try {
       setLoading(true);
       if (editingId) {

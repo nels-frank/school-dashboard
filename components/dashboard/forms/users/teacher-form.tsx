@@ -19,6 +19,7 @@ import { createParent } from "@/actions/parents";
 import { TeacherCreateProps } from "@/types/types";
 import { createTeacher } from "@/actions/teachers";
 import { generateRollNumber } from "@/lib/generateRollNo";
+import useSchoolStore from "@/store/school";
 
 const removeLeadingZero = (phoneNumber:string) => {
   const numberStr=phoneNumber.toString();
@@ -200,7 +201,9 @@ const {
   const initialImage = initialData?.imageUrl || "/images/student.png";
   const [imageUrl, setImageUrl] = useState(initialImage);
  
+  const {school} = useSchoolStore();
   async function onSubmit(data: TeacherCreateProps) {
+    data.schoolId = school?.id ?? "";
     try {
       setLoading(true);
       data.employeeId = generateRollNumber();

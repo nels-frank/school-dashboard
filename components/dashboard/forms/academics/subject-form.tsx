@@ -26,12 +26,12 @@ import FormSelectInput from "@/components/FormInputs/FormSelectInput";
 import { DepartmentOption } from "../../academics/subject-listing";
 import { createSubject } from "@/actions/subjects";
 import { useRouter } from "next/navigation";
+import useSchoolStore from "@/store/school";
  
 export type DepartmentProps={
     name: string
 }
 export default function SubjectForm({
-  userId,
   initialContent,
   editingId,
   departments
@@ -54,7 +54,7 @@ export default function SubjectForm({
 
   const [loading, setLoading] = useState(false);
   const [selectedDepartment, setSelectedDepartment] = useState<any>(null);
-const types = [
+  const types = [
   {
     label:"THEORY",
     value:"THEORY",
@@ -97,8 +97,10 @@ const [selectedCategory, setSelectedCategory] =
 useState<any>(null);
 
   const router = useRouter();
+  const {school} = useSchoolStore();
   async function onSubmit(data: SubjectCreateProps) {
     //data.userId = userId;
+    data.schoolId = school?.id ?? "";
     data.departmentId=selectedDepartment.value;
     data.category=selectedCategory.value;
     data.type=selectedType.value;

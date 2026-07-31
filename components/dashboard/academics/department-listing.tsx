@@ -187,9 +187,9 @@ useEffect(() => {
               <CardContent>
                 <div className="text-2xl font-bold">
                   {[
-      { id: "1", name: "John Doe", subject: "Advanced Mathematics" },
-      { id: "2", name: "Jane Smith", subject: "Statistics" },
-    ].length}
+            { id: "1", name: "John Doe", subject: "Advanced Mathematics" },
+            { id: "2", name: "Jane Smith", subject: "Statistics" },
+            ].length}
                 </div>
               </CardContent>
             </Card>
@@ -201,10 +201,10 @@ useEffect(() => {
               <CardContent>
                 <div className="text-2xl font-bold">
                   {[
-      { id: "4", name: "Physics", code: "SCI101" },
-      { id: "5", name: "Chemistry", code: "SCI102" },
-      { id: "6", name: "Biology", code: "SCI103" },
-    ].length}
+           { id: "4", name: "Physics", code: "SCI101" },
+          { id: "5", name: "Chemistry", code: "SCI102" },
+          { id: "6", name: "Biology", code: "SCI103" },
+          ].length}
                 </div>
               </CardContent>
             </Card>
@@ -270,9 +270,9 @@ useEffect(() => {
               <CardContent>
                 <div className="space-y-4">
                   {[
-      { id: "1", name: "John Doe", subject: "Advanced Mathematics" },
-      { id: "2", name: "Jane Smith", subject: "Statistics" },
-    ].map((teacher) => (
+                { id: "1", name: "John Doe", subject: "Advanced Mathematics" },
+                { id: "2", name: "Jane Smith", subject: "Statistics" },
+                ].map((teacher) => (
                     <div
                       key={teacher.id}
                       className="flex items-center justify-between"
@@ -298,10 +298,10 @@ useEffect(() => {
               <CardContent>
                 <div className="grid gap-4 md:grid-cols-2">
                   {[
-      { id: "4", name: "Physics", code: "SCI101" },
-      { id: "5", name: "Chemistry", code: "SCI102" },
-      { id: "6", name: "Biology", code: "SCI103" },
-    ].map((subject) => (
+                 { id: "4", name: "Physics", code: "SCI101" },
+                 { id: "5", name: "Chemistry", code: "SCI102" },
+                 { id: "6", name: "Biology", code: "SCI103" },
+                 ].map((subject) => (
                     <div
                       key={subject.id}
                       className="flex items-center justify-between p-3 border rounded-lg"
@@ -321,5 +321,5 @@ useEffect(() => {
         </ScrollArea>
       </div>
     </div>
-  )
+  );
 }

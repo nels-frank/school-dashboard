@@ -1,8 +1,9 @@
 "use server";
 
-import { User } from "@/types/types";
+import { School, User } from "@/types/types";
 import { api } from "./api";
 import { cookies } from "next/headers";
+import { getSchoolById } from "./schools";
 
 export async function loginUser(data: { email: string; password: string }) {
   try {
@@ -13,6 +14,8 @@ export async function loginUser(data: { email: string; password: string }) {
       throw new Error("Invalid email or password");
     }
     await createServerSession(userData);
+    const school = await getSchoolById(userData?.user.schoolId);
+    await saveServerSession(school as School);
     return userData as SessionData;
   } catch (error: any) {
     throw new Error(
@@ -29,9 +32,7 @@ interface SessionData {
 }
 
 // Server action to create user session
-export async function createServerSession(
-  data: SessionData
-) {
+export async function createServerSession(data: SessionData) {
   try {
     const cookieStore = await cookies();
     // Set cookies with appropriate expiration
@@ -54,6 +55,21 @@ export async function createServerSession(
     maxAge: 60 * 60 * 24 * 30, // 30 days
   });
 
+  return { success: true };
+} catch (error) {
+  console.error("Session creation error:", error);
+  return { success: false, error: "Invalid session data" };
+   }
+}
+export async function saveServerSession(data: School) {
+  try {
+    const cookieStore = await cookies();
+    // Set cookies with appropriate expiration
+    cookieStore.set("school", JSON.stringify(data), {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+    });
   return { success: true };
 } catch (error) {
   console.error("Session creation error:", error);
@@ -85,6 +101,19 @@ export async function getServerUser() {
   try {
     const user = JSON.parse(userCookie.value);
     return user as User;
+  } catch {
+    return null;
+  }
+}
+export async function getServerSchool() {
+  const cookieStore = await cookies();
+  const schoolCookie = cookieStore.get("school");
+
+  if (!schoolCookie) return null;
+
+  try {
+    const school = JSON.parse(schoolCookie.value);
+    return school as School;
   } catch {
     return null;
   }

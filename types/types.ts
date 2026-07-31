@@ -16,9 +16,11 @@ export type Contact = {
 
 export type ClassCreateProps = {
   title: string;
+  schoolId: string;
 };
 export type DepartmentCreateProps = {
   name: string;
+  schoolId: string;
 };
 
 export type SubjectCreateProps = {
@@ -29,11 +31,13 @@ category: string;
 type : string;
 departmentName:string
 departmentId:string
+schoolId: string;
 };
 
 export type StreamCreateProps = {
   title: string;
   classId: string;
+  schoolId: string;
 };
 
 export type Class = {
@@ -203,7 +207,55 @@ export interface Subject {
   hasTheory: boolean;
   hasPractical: boolean;
   labRequired: boolean;
-}
+};
+
+export type ParentProps={
+  title: string;
+  firstName: string;
+  lastName: string;
+  relationship: string;
+  NIN: string;
+  gender: string;
+  dob: string;
+  phone: string;
+  nationality: string;
+  state: string;
+  email: string;
+  whatsapNo: string;
+  contactMethod: string;
+  occupation: string;
+  address: string;
+  password: string;
+  imageUrl: string;
+  schoolId: string;
+  schoolName: string;
+};
+
+export type StudentProps={
+  name: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  parentId: string;
+  studentType:string;
+  classId: string;
+  streamId: string;
+  password: string;
+  phone: string;
+  state: string;
+  BCN: string;
+  nationality: string;
+  religion: string;
+  gender: string;
+  dob: string;
+  rollNo: string;
+  regNo: string;
+  admissionDate: string;
+  address: string;
+  imageUrl: string;
+  schoolId: string;
+  schoolName: string
+};
 
 export type TeacherCreateProps = {
   id: string;
@@ -234,6 +286,7 @@ export type TeacherCreateProps = {
   experience: number;
   address: string;
   imageUrl: string;
+  schoolId: string;
 };
 
 export type Teacher = {

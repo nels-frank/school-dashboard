@@ -50,9 +50,9 @@ export async function deleteStream(id:string) {
     }
 }
 
-export async function getBriefClasses() {
+export async function getBriefClasses(schoolId: string) {
    try {
-     const response = await api.get("/classes/brief");
+     const response = await api.get(`/classes/brief/${schoolId}`);
      const classes = response.data
      return classes as ClassBrief[];
    } catch (error) {
@@ -60,9 +60,9 @@ export async function getBriefClasses() {
    }
 }
 
-export async function getAllClasses() {
+export async function getAllClasses(schoolId:string) {
    try {
-     const response = await api.get("/classes");
+     const response = await api.get(`/classes/school/${schoolId}`);
      const classes = response.data
      return classes as Class[];
    } catch (error) {
