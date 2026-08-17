@@ -45,8 +45,10 @@ export default function Login() {
       setIsLoading(false);
       if(role==="SUPER_ADMIN") {
         router.push("/school-onboarding");
-      }else{
+      }else if(role==="ADMIN"){
         router.push("/dashboard")
+      } else{
+        router.push("/portal");
       }
     } catch (error) {
       setIsLoading(false)
@@ -90,7 +92,7 @@ export default function Login() {
               buttonIcon={LogIn}
               title="Sign In"
               loading={isLoading}
-              loadingTitle="Creating Account please wait..."
+              loadingTitle="Login to your account please wait..."
               className="cursor-pointer"
             />
           </form>

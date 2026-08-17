@@ -3,7 +3,7 @@
 
 import axios from "axios";
 import { api } from "./api";
-import { Contact, Parent, ParentProps } from "@/types/types";
+import { BriefChildren, Contact, Parent, ParentProps } from "@/types/types";
 import { revalidatePath } from "next/cache";
 
 
@@ -32,9 +32,19 @@ export async function deleteParent(id:string) {
 export async function getAllParents(schoolId: string) {
    try {
      const response = await api.get(`/parents/school/${schoolId}`);
-     const parents = response.data
+     const parents = response.data;
      return parents as Parent[];
    } catch (error) {
      console.log(error)
+   }
+}
+
+export async function getChildrenByParentId(parentId: string) {
+   try {
+     const response = await api.get(`/students/parent/${parentId}`);
+     const students = response.data;
+     return students as BriefChildren[];
+   } catch (error) {
+     console.log(error);
    }
 }

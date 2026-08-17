@@ -56,7 +56,7 @@ return(
 );
 }
 return (
-<Card className="overflow-hidden">
+<Card className="overflow-hidden border-5">
   <CardHeader>
     <CardTitle className="text-center">{title}</CardTitle>
   </CardHeader>

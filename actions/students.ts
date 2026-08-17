@@ -9,6 +9,7 @@ export async function createStudent(data: StudentProps) {
     try {
         const response = await api.post("/students", data);
         revalidatePath("/dashboard/students");
+        console.log("Submitting Student:", data);
         return response.data;       
     } catch (error) {
         if (axios.isAxiosError(error)) {
@@ -39,8 +40,9 @@ export async function getAllStudents(schoolId:string) {
 }
 export async function getStudentNextSequence(schoolId: string) {
    try {
-     const response = await api.get(`/students/seq/${schoolId}`);
+     const response = await api.get(`/students/seq/school/${schoolId}`);
      const nextSeq = response.data
+     console.log("API Response:", response.data);
      return nextSeq as number;
    } catch (error) {
      console.log(error)

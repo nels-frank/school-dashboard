@@ -67,7 +67,7 @@ const classOptions = classes.map((item)=>{
   }
 });
 const [selectedClass, setSelectedClass] =
-useState<any>(classOptions);
+useState<any>("");
 const classId = selectedClass.value??""
 const streams =classes.find((item)=>item.id===classId)?.
 streams||[]
@@ -152,12 +152,12 @@ useState<any>(null);
       //console.log(phoneCode);
       data.phone = removeLeadingZero(data.phone);
       data.phone = `${phoneCode}${data.phone}`;
-      data.parentId = selectedParent.value;
-      data.classId = selectedClass.value;
-      data.streamId = selectedStream.value
-      data.nationality = selectedCountry.label;
-      data.religion = selectedReligion.value;
-      data.gender = selectedGender.value;
+      data.parentId = selectedParent?.value ?? "";
+      data.classId = selectedClass?.value ?? "";
+      data.streamId = selectedStream?.value ?? "";
+      data.nationality = selectedCountry?.label ?? "";
+      data.religion = selectedReligion?.value ?? "";
+      data.gender = selectedGender?.value ?? "";
       console.log(data)
       if (editingId) {
        // await updateCategoryById(editingId, data);
@@ -169,6 +169,8 @@ useState<any>(null);
       } else {
         const rollNo = generateRollNumber();
         const studentType = data.studentType as "PS"|"SS"
+        console.log("nextSeq:", nextSeq);
+        console.log("studentType:", studentType);
         const regNo = generateRegistrationNumber("BU", studentType,
         nextSeq);
         data.rollNo = rollNo;

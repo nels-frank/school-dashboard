@@ -12,8 +12,11 @@ export default async function DashboardLayout({
   children: ReactNode;
 }) {
   const user = await getServerUser();
-
+ 
   if (!user) {
+    redirect("/login");
+  }
+  if (user.role !== "ADMIN") {
     redirect("/login");
   }
 

@@ -14,6 +14,7 @@ export default async function AdmissionTabs() {
   const classes = (await getAllClasses(school?.id ?? "")) || [];
   const parents = (await getAllParents(school?.id ?? ""))||[];
   const nextSequence = (await getStudentNextSequence(school?.id ?? ""))||0
+  console.log("nextSequence:", nextSequence);
   return (  
   <div className="w-full px-4 py-10 md:px-8 lg:px-16">
     <div className="max-w-4xl mx-auto">

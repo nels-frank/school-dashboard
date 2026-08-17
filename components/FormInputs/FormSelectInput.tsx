@@ -126,8 +126,8 @@ export default function FormSelectInput({
         {/* Select Button/Input */}
         <button type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className={`min-h-11 px-3 py-2 relative w-full text-left bg-white border rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 flex items-center justify-between flex-wrap gap-2 hover:border-gray-400 transition-colors ${
-            error ? 'border-red-500' : 'border-gray-300'
+          className={`min-h-11 px-3 py-2 relative w-full text-left bg-white border-2 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 flex items-center justify-between flex-wrap gap-2 hover:border-gray-400 transition-colors ${
+            error ? 'border-red-500' : 'border-black'
           }`}
           aria-haspopup="listbox"
           aria-expanded={isOpen}

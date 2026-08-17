@@ -29,8 +29,8 @@ code: string;
 shortName: string; 
 category: string;  
 type : string;
-departmentName:string
-departmentId:string
+departmentName:string;
+departmentId:string;
 schoolId: string;
 };
 
@@ -254,7 +254,7 @@ export type StudentProps={
   address: string;
   imageUrl: string;
   schoolId: string;
-  schoolName: string
+  schoolName: string;
 };
 
 export type TeacherCreateProps = {
@@ -321,31 +321,59 @@ export type Teacher = {
 };
 
 export interface User {
-  id: string
-  email: string
-  name: string
-  role: 'SUPER_ADMIN' | 'ADMIN' | 'TEACHER' | 'STUDENT' |
-  'PARENT'
-  createdAt: string
-  updatedAt: string
+  id: string;
+  email: string;
+  name: string;
+  role: UserRole;
+  firstName: string;
+  lastName: string;
+  createdAt: string;
+  updatedAt: string;
   image?: string | null;
   phone?: string | null;
   schoolId?: string | null;
   schoolName?: string | null;
 }
-export type School={
+export type School = {
     id: string;
     name: string;
     logo: string | null;
     slug: string;
 }
 export type UserCreateProps = {
-  email:       string
-  password:    string
-  role:        "SUPER_ADMIN"|"ADMIN"|"TEACHER"|"STUDENT"|"PARENT";
-  name:        string
-  phone:       string
-  image?:      string
-  schoolId?:   string
-  schoolName?: string
+  email:       string;
+  password:    string;
+  role:        UserRole;
+  name:        string;
+  phone?:       string;
+  image?:      string;
+  schoolId?:   string;
+  schoolName?: string;
 };
+
+export interface BriefChildren {
+  id: string;
+  firstName: string;
+  lastName: string;
+  regNo: string;
+
+  class: {
+  id: string;
+  title: string;
+  };
+  stream: {
+    id: string;
+    title: string;
+  };
+  
+  dob: string;
+  imageUrl: string;
+}
+
+export type UserRole = 
+| "SUPER_ADMIN" 
+| "ADMIN" 
+| "TEACHER" 
+| "STUDENT" 
+| "PARENT" 
+| "SECRETARY";

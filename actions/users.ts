@@ -4,7 +4,7 @@ import axios from "axios";
 import { api } from "./api";
 
 import { revalidatePath } from "next/cache";
-import { UserCreateProps } from "@/types/types";
+import { UserCreateProps, UserRole } from "@/types/types";
 
 export async function createUser(data: UserCreateProps) {
   try {
@@ -28,4 +28,13 @@ export async function createUser(data: UserCreateProps) {
 
     throw error;
   }
+}
+export async function getProfileId(userId: string, role: UserRole) {
+  try {
+       const response = await api.get(`/users/${userId}?role=${role}`);
+       const profileData = response.data;
+       return profileData.id as string;
+     } catch (error) {
+       console.log(error);
+     }
 }
