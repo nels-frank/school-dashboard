@@ -51,7 +51,7 @@ export default function SchoolAdminForm({schoolId, schoolName}:{schoolId:string,
   async function saveSchool(data: UserCreateProps) {
     try {
       setLoading(true);
-      data.phone = removeLeadingZero(data.phone);
+      data.phone = removeLeadingZero(data.phone ?? "");
       data.phone = `${phoneCode}${data.phone}`;
       data.schoolId = schoolId;
       data.schoolName = schoolName;
