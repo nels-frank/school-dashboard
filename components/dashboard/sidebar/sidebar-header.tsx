@@ -20,7 +20,7 @@ export default function SidebarHeader() {
             <SidebarTrigger />
           <div className="flex-1">
             <Input
-              placeholder="Search products..."
+              placeholder="Search ..."
               className="max-w-sm"
             />
           </div>
@@ -31,7 +31,9 @@ export default function SidebarHeader() {
           <SidebarFooter>
           <SidebarMenu>
             <SidebarMenuItem>
-            <UserMenu /> 
+            <div className="hidden lg:block">
+            <UserMenu />
+            </div> 
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarFooter>
