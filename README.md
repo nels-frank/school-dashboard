@@ -38,43 +38,43 @@ https://school-dashboard-kappa-three.vercel.app/
 
 ### Dashboard
 
-![Main Dashboard](public/image/ParentDashboard.jpg)
+![Main Dashboard](public/images/ParentDashboard.jpg)
 
-![Parent Portal](public/image/ParentChildren.jpg)
+![Parent Portal](public/images/ParentChildren.jpg)
 
-![Student Portal](public/image/StudentDashboard.jpg)
+![Student Portal](public/images/StudentDashboard.jpg)
 
-![Student Portal](public/image/TeacherDashboard.jpg)
+![Student Portal](public/images/TeacherDashboard.jpg)
 
 ### Landing Page - Hero Section
 
-![Landing Page](public/image/LandingPageHeroSection.jpg)
+![Landing Page](public/images/LandingPageHeroSection.jpg)
 
 ### User Login
-![Responsive Design](public/image/UserLogin.jpg)
+![Responsive Design](public/images/UserLogin.jpg)
 
 ### Student Management
 
-![Student Registration First Part](public/image/StudentRegistrationA.jpg)
+![Student Registration First Part](public/images/StudentRegistrationA.jpg)
 
-![Student Registration Second Part](public/image/StudentRegistrationB.jpg)
+![Student Registration Second Part](public/images/StudentRegistrationB.jpg)
 
-![Student List](public/image/StudentsList.jpg)
+![Student List](public/images/StudentsList.jpg)
 
 ### Class Management
 
-![Class Management](public/image/Class-ClassSections.jpg)
+![Class Management](public/images/Class-ClassSections.jpg)
 
 ### Parent Portal
-![Responsive Design](public/image/ParentChildren.jpg)
+![Responsive Design](public/images/ParentChildren.jpg)
 
 ### Subject Registration
-![Responsive Design](public/image/SubjectRegistration.jpg)
+![Responsive Design](public/images/SubjectRegistration.jpg)
 
 ### Responsive Design
-![Responsive Design](public/image/MobileViewA.jpg
+![Responsive Design](public/images/MobileViewA.jpg)
 
-![Responsive Design](public/image/MobileViewB.jpg)
+![Responsive Design](public/images/MobileViewB.jpg)
 ---
 
 ## 🛠️ Technology Stack
