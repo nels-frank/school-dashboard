@@ -38,9 +38,9 @@ https://school-dashboard-kappa-three.vercel.app/
 
 ### Dashboard
 
-![Main Dashboard](public/images/ParentDashboard.jpg)
+![Admin Dashboard](public/images/AdminDashboard.JPG)
 
-![Parent Portal](public/images/ParentChildren.jpg)
+![Main Portal](public/images/ParentDashboard.jpg)
 
 ![Student Portal](public/images/StudentDashboard.jpg)
 
