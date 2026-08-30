@@ -370,7 +370,7 @@ https://www.linkedin.com/in/adzua-frank-523302324/
 [frankadzua@gmail.com](mailto:frankadzua@gmail.com)
 
 **Phone:**
-[phone number](+2347066652626, +2348154800458)
++2347066652626, +2348154800458
 
 
 ---
