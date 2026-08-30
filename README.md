@@ -14,7 +14,7 @@ https://school-dashboard-kappa-three.vercel.app/
 
 ## 📸 Project Preview
 
-![Modern School Management System](public/image/dashboard.png)
+![Modern School Management System](public/images/AdminDashboard.JPG)
 
 ---
 
@@ -36,45 +36,43 @@ https://school-dashboard-kappa-three.vercel.app/
 
 ## 📸 Screenshots
 
-### Dashboard
+### User Dashboard
 
-![Admin Dashboard](public/images/AdminDashboard.JPG)
+![Main Portal](public/images/ParentDashboard.JPG)
 
-![Main Portal](public/images/ParentDashboard.jpg)
+![Student Portal](public/images/StudentDashboard.JPG)
 
-![Student Portal](public/images/StudentDashboard.jpg)
-
-![Student Portal](public/images/TeacherDashboard.jpg)
+![Student Portal](public/images/TeacherDashboard.JPG)
 
 ### Landing Page - Hero Section
 
-![Landing Page](public/images/LandingPageHeroSection.jpg)
+![Landing Page](public/images/LandingPageHeroSection.JPG)
 
 ### User Login
-![Responsive Design](public/images/UserLogin.jpg)
+![Responsive Design](public/images/UserLogin.JPG)
 
 ### Student Management
 
-![Student Registration First Part](public/images/StudentRegistrationA.jpg)
+![Student Registration First Part](public/images/StudentRegistrationA.JPG)
 
-![Student Registration Second Part](public/images/StudentRegistrationB.jpg)
+![Student Registration Second Part](public/images/StudentRegistrationB.JPG)
 
-![Student List](public/images/StudentsList.jpg)
+![Student List](public/images/StudentsList.JPG)
 
 ### Class Management
 
-![Class Management](public/images/Class-ClassSections.jpg)
+![Class Management](public/images/Class-ClassSections.JPG)
 
 ### Parent Portal
-![Responsive Design](public/images/ParentChildren.jpg)
+![Responsive Design](public/images/ParentChildren.JPG)
 
 ### Subject Registration
-![Responsive Design](public/images/SubjectRegistration.jpg)
+![Responsive Design](public/images/SubjectRegistration.JPG)
 
 ### Responsive Design
-![Responsive Design](public/images/MobileViewA.jpg)
+![Responsive Design](public/images/MobileViewA.JPG)
 
-![Responsive Design](public/images/MobileViewB.jpg)
+![Responsive Design](public/images/MobileViewB.JPG)
 ---
 
 ## 🛠️ Technology Stack
