@@ -69,7 +69,7 @@ export function DashboardPreview() {
               {/* Dashboard */}
               <div className="relative w-full overflow-hidden bg-gray-100">
                 <Image
-                  src="/images/image1.JPG"
+                  src="/images/AdminDashboard.JPG"
                   alt="Modern School Management System dashboard"
                   width={4800}
                   height={3315}
