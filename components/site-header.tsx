@@ -1,7 +1,10 @@
 "use client";
+
 import * as React from "react";
 import Link from "next/link";
+
 import { Button } from "@/components/ui/button";
+
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -10,6 +13,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
+
 import {
   Sheet,
   SheetContent,
@@ -17,15 +21,9 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+
 import {
-  Code,
-  Book,
-  PieChart,
-  DollarSign,
-  Fingerprint,
-  Bell,
-  Menu,
-  X,
+
   Users,
   GraduationCap,
   ClipboardCheck,
@@ -36,11 +34,15 @@ import {
   Bus,
   MessageSquare,
   BarChart3,
-  ShieldCheck,
+
   House,
+  Bell,
+  Menu,
+  ChevronDown,
 } from "lucide-react";
+
 import { cn } from "@/lib/utils";
-import { ChevronDown } from "lucide-react";
+
 import Logo from "./logo";
 
 
@@ -48,264 +50,378 @@ const features = [
   {
     icon: Users,
     title: "Student Information System",
-    description: "Complete student lifecycle management including admission, biodata, class history, and academic records.",
+    description:
+      "Complete student lifecycle management including admission, biodata, class history, and academic records.",
     href: "/features/student-information-system",
   },
   {
     icon: GraduationCap,
     title: "Academic & Curriculum Management",
-    description: "Manage subjects, departments, class structure, grading system, and automated result computation.",
+    description:
+      "Manage subjects, departments, class structure, grading system, and automated result computation.",
     href: "/features/academic-management",
   },
   {
     icon: ClipboardCheck,
     title: "Attendance Management",
-    description: "Digital attendance tracking for students and staff with daily, termly, and yearly reports.",
+    description:
+      "Digital attendance tracking for students and staff with daily, termly, and yearly reports.",
     href: "/features/attendance-management",
   },
   {
     icon: CreditCard,
     title: "Fees & Billing System",
-    description: "Invoice generation, online payments, installment tracking, and automated financial reporting.",
+    description:
+      "Invoice generation, online payments, installment tracking, and automated financial reporting.",
     href: "/features/fees-billing",
   },
   {
     icon: Laptop,
     title: "CBT & Online Examination",
-    description: "Computer-based testing system with question banks, auto-grading, and instant result publishing.",
+    description:
+      "Computer-based testing system with question banks, auto-grading, and instant result publishing.",
     href: "/features/cbt-exams",
   },
   {
     icon: BookOpen,
     title: "Library Management",
-    description: "Track book inventory, borrowing, returns, overdue fines, and digital library records.",
+    description:
+      "Track book inventory, borrowing, returns, overdue fines, and digital library records.",
     href: "/features/library-management",
   },
   {
     icon: UserCheck,
     title: "HR & Payroll Management",
-    description: "Manage staff records, payroll processing, leave requests, and performance evaluation.",
+    description:
+      "Manage staff records, payroll processing, leave requests, and performance evaluation.",
     href: "/features/hr-payroll",
   },
   {
     icon: Bus,
     title: "Transport Management",
-    description: "Manage school buses, routes, driver assignments, and student transport tracking.",
+    description:
+      "Manage school buses, routes, driver assignments, and student transport tracking.",
     href: "/features/transport-management",
   },
   {
     icon: House,
     title: "Hostel Management",
-    description: "Room allocation, hostel fees tracking, visitor logs, and hostel attendance monitoring.",
+    description:
+      "Room allocation, hostel fees tracking, visitor logs, and hostel attendance monitoring.",
     href: "/features/hostel-management",
   },
   {
     icon: MessageSquare,
     title: "Parent & Student Portal",
-    description: "Dedicated portal for parents and students to view results, fees status, attendance, and announcements.",
+    description:
+      "Dedicated portal for parents and students to view results, fees status, attendance, and announcements.",
     href: "/features/parent-student-portal",
   },
   {
     icon: Bell,
     title: "Communication & Notifications",
-    description: "SMS, email, and in-app notifications for announcements, reminders, and emergency alerts.",
+    description:
+      "SMS, email, and in-app notifications for announcements, reminders, and emergency alerts.",
     href: "/features/communication",
   },
   {
     icon: BarChart3,
     title: "Analytics & Reporting",
-    description: "Real-time dashboards and detailed academic, financial, and operational reports.",
+    description:
+      "Real-time dashboards and detailed academic, financial, and operational reports.",
     href: "/features/analytics-reporting",
   },
-  
+
 ];
 
 export default function SiteHeader() {
   const [open, setOpen] = React.useState(false);
   const [showFeatures, setShowFeatures] = React.useState(false);
-  return (
-  <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 ">
-    <div className="container max-w-6lx flex h-14 items-center justify-between">
-        <div className="flex items-center space-x-4 px-20">
-          <Logo variant="dark"/>
-            <NavigationMenu className="hidden md:flex">
-              <NavigationMenuList>
-                <NavigationMenuItem>
-                  <Link href="/" legacyBehavior passHref>
-                    <NavigationMenuLink className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50">
-                      Home
-                    </NavigationMenuLink>
-                  </Link>
-                </NavigationMenuItem>
 
-                <NavigationMenuItem>
-                  <NavigationMenuTrigger>Features</NavigationMenuTrigger>
-                  <NavigationMenuContent className="p-4 bg-white">
-                    <div className="w-[800px]">
-                      <div className="flex items-center justify-between mb-4 pb-2 border-b">
-                        <h4 className="text-lg font-medium">Features</h4>
-                        <Link
-                          href="/features"
-                          className="text-sm text-blue-500 hover:underline"
-                        >
-                          View all
-                        </Link>
-                      </div>
-                      <div className="grid gap-4 md:grid-cols-3">
-                        {features.map((feature, index) => (
+  return (
+    <header className="sticky top-0 z-50 mb-0 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 md:px-8 lg:px-10">
+        {/* Logo + Desktop Navigation */}
+        <div className="flex min-w-0 items-center gap-4">
+          <Logo variant="dark" />
+
+          <NavigationMenu className="hidden md:flex">
+            <NavigationMenuList>
+              {/* Home */}
+              <NavigationMenuItem>
+                <Link href="/" legacyBehavior passHref>
+                  <NavigationMenuLink
+                    className="
+                      inline-flex h-10 items-center justify-center
+                      rounded-md px-4 py-2
+                      text-sm font-bold
+                      transition-colors
+                      hover:bg-accent hover:text-accent-foreground
+                      focus:bg-accent focus:text-accent-foreground
+                      focus:outline-none
+                    "
+                  >
+                    Home
+                  </NavigationMenuLink>
+                </Link>
+              </NavigationMenuItem>
+
+              {/* Features */}
+              <NavigationMenuItem>
+                <NavigationMenuTrigger className="font-bold">
+                  Features
+                </NavigationMenuTrigger>
+
+                <NavigationMenuContent className="bg-white p-4">
+                  <div className="w-[800px] max-w-[calc(100vw-2rem)]">
+                    <div className="mb-4 flex items-center justify-between border-b pb-3">
+                      <h4 className="text-lg font-extrabold">
+                        School Management Features
+                      </h4>
+
+                      <Link
+                        href="/features"
+                        className="text-sm font-bold text-blue-700 hover:underline"
+                      >
+                        View all
+                      </Link>
+                    </div>
+
+                    <div className="grid gap-4 md:grid-cols-3">
+                      {features.map((feature) => {
+                        const Icon = feature.icon;
+
+                        return (
                           <Link
-                            key={index}
-                            href={`/feature/${feature.title
-                              .toLowerCase()
-                              .replace(/\s+/g, "-")}`}
-                            className="block group"
+                            key={feature.title}
+                            href={feature.href}
+                            className="group block"
                           >
-                            <div className="flex items-start gap-4">
-                              <div className="p-2 bg-muted rounded-md group-hover:bg-muted/80">
-                                <feature.icon className="h-6 w-6 text-blue-500" />
+                            <div className="flex items-start gap-3 rounded-lg p-2 transition-colors hover:bg-blue-50">
+                              <div className="shrink-0 rounded-md bg-blue-700 p-2">
+                                <Icon className="h-5 w-5 text-white" />
                               </div>
+
                               <div>
-                                <h5 className="font-medium mb-1 group-hover:text-blue-500">
+                                <h5 className="mb-1 text-sm font-extrabold group-hover:text-blue-700">
                                   {feature.title}
                                 </h5>
-                                <p className="text-sm text-muted-foreground line-clamp-2">
+
+                                <p className="line-clamp-2 text-xs font-medium leading-relaxed text-muted-foreground">
                                   {feature.description}
                                 </p>
                               </div>
                             </div>
                           </Link>
-                        ))}
-                      </div>
-                      <div className="mt-6 pt-4 border-t">
-                        <div className="flex items-center justify-between">
-                          <div>
-                            <h4 className="font-medium mb-1">Get started</h4>
-                            <p className="text-sm text-muted-foreground">
-                              Their food sources have decreased, and their
-                              numbers
-                            </p>
-                          </div>
-                          <Button variant="secondary">Get started</Button>
-                        </div>
-                      </div>
+                        );
+                      })}
                     </div>
-                  </NavigationMenuContent>
-                </NavigationMenuItem>
+                  </div>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
 
-                <NavigationMenuItem>
-                  <Link href="/#pricing" legacyBehavior passHref>
-                    <NavigationMenuLink className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50">
-                      Pricing
-                    </NavigationMenuLink>
-                  </Link>
-                </NavigationMenuItem>
+              {/* Pricing */}
+              <NavigationMenuItem>
+                <Link href="/#pricing" legacyBehavior passHref>
+                  <NavigationMenuLink
+                    className="
+                      inline-flex h-10 items-center justify-center
+                      rounded-md px-4 py-2
+                      text-sm font-bold
+                      transition-colors
+                      hover:bg-accent hover:text-accent-foreground
+                      focus:bg-accent focus:text-accent-foreground
+                      focus:outline-none
+                    "
+                  >
+                    Pricing
+                  </NavigationMenuLink>
+                </Link>
+              </NavigationMenuItem>
 
-                <NavigationMenuItem>
-                  <Link href="/How-it-works" legacyBehavior passHref>
-                    <NavigationMenuLink className="group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50">
-                      How it works
-                    </NavigationMenuLink>
-                  </Link>
-                </NavigationMenuItem>
-              </NavigationMenuList>
-            </NavigationMenu>
-          </div>
+              {/* How It Works */}
+              <NavigationMenuItem>
+                <Link href="/How-it-works" legacyBehavior passHref>
+                  <NavigationMenuLink
+                    className="
+                      inline-flex h-10 items-center justify-center
+                      rounded-md px-4 py-2
+                      text-sm font-bold
+                      transition-colors
+                      hover:bg-accent hover:text-accent-foreground
+                      focus:bg-accent focus:text-accent-foreground
+                      focus:outline-none
+                    "
+                  >
+                    How it works
+                  </NavigationMenuLink>
+                </Link>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
+        </div>
 
-          <div className="hidden md:flex items-center space-x-4 px-20">
-            <Button asChild variant="ghost">
-              <Link href={"/login"}>Log in</Link>
-            </Button>
-            <Button>
-              <Link href="/contact-us">Book Demo</Link>
-            </Button>
-          </div>
+        {/* Desktop Actions */}
+        <div className="hidden items-center gap-3 md:flex">
+          <Button
+            asChild
+            variant="ghost"
+            className="font-bold"
+          >
+            <Link href="/login">Log in</Link>
+          </Button>
 
+          <Button asChild className="font-bold">
+            <Link href="/contact-us">Book Demo</Link>
+          </Button>
+        </div>
+
+        {/* Mobile Menu */}
+        <div className="flex items-center md:hidden">
           <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon">
-                <Menu className="h-5 w-5" />
+            <SheetTrigger asChild>
+              <Button
+                variant="outline"
+                size="icon"
+                className="
+                  mr-1
+                  h-12 w-12
+                  shrink-0
+                  rounded-lg
+                  border-2
+                  border-blue-700
+                  bg-white
+                  text-blue-700
+                  shadow-sm
+                  hover:bg-blue-50
+                  sm:mr-0
+                "
+                aria-label="Open navigation menu"
+              >
+                <Menu className="h-7 w-7" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-full p-0 bg-white">
-              <SheetHeader className="border-b p-4">
-                <SheetTitle className="text-left">Navigation</SheetTitle>
+
+            <SheetContent
+              side="left"
+              className="w-[88%] max-w-sm bg-white p-0"
+            >
+              <SheetHeader className="border-b px-5 py-5">
+                <SheetTitle className="text-left text-xl font-extrabold text-blue-700">
+                  School Management
+                </SheetTitle>
               </SheetHeader>
-                <div className="flex flex-col py-4 overflow-y-auto flex-1 pb-32">
-                <Link
-                  href="/"
-                  className="px-4 py-2 text-lg font-medium hover:bg-accent"
-                  onClick={() => setOpen(false)}
-                >
-                  Home
-                </Link>
-                <button
-                  className="flex items-center justify-between px-4 py-2 text-lg font-medium hover:bg-accent text-left"
-                  onClick={() => setShowFeatures(!showFeatures)}
-                >
-                  Features
-                  <ChevronDown
-                    className={cn(
-                      "h-5 w-5 transition-transform",
-                      showFeatures && "rotate-180"
-                    )}
-                  />
-                </button>
-                {showFeatures && (
-                  <div className="px-4 py-2 space-y-4 max-h-80 overflow-y-auto pr-2 sidebar-scroll">
-                    {features.map((feature, index) => (
-                      <Link
-                        key={index}
-                        href={`/feature/${feature.title
-                          .toLowerCase()
-                          .replace(/\s+/g, "-")}`}
-                        className="flex items-start gap-4 py-2"
-                        onClick={() => setOpen(false)}
-                      >
-                        <div className="p-2 bg-muted rounded-md">
-                          <feature.icon className="h-6 w-6 text-blue-500" />
-                        </div>
-                        <div>
-                          <h5 className="font-medium mb-1">{feature.title}</h5>
-                          <p className="text-sm text-muted-foreground">
-                            {feature.description}
-                          </p>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                )}
-                <Link
-                  href="/#pricing"
-                  className="px-4 py-2 text-lg font-medium hover:bg-accent"
-                  onClick={() => setOpen(false)}
-                >
-                  Pricing
-                </Link>
-                <Link
-                  href="/how-it-work"
-                  className="px-4 py-2 text-lg font-medium hover:bg-accent"
-                  onClick={() => setOpen(false)}
-                >
-                  How it works
-                </Link>
-              </div>
-              <div className="absolute bottom-0 left-0 right-0 p-4 border-t bg-background">
-                <div className="grid gap-2">
-                  <Button
-                    variant="outline"
-                    className="w-full"
+
+              <div className="flex h-[calc(100vh-81px)] flex-col overflow-hidden">
+                <div className="flex-1 overflow-y-auto py-4">
+                  {/* Home */}
+                  <Link
+                    href="/"
+                    className="block px-5 py-3 text-lg font-bold hover:bg-blue-50"
                     onClick={() => setOpen(false)}
                   >
-                    Log in
-                  </Button>
-                  <Button className="w-full" onClick={() => setOpen(false)}>
-                    Sign up
-                  </Button>
+                    Home
+                  </Link>
+
+                  {/* Features */}
+                  <button
+                    type="button"
+                    className="
+                      flex w-full items-center justify-between
+                      px-5 py-3
+                      text-left text-lg font-bold
+                      hover:bg-blue-50
+                    "
+                    onClick={() => setShowFeatures(!showFeatures)}
+                  >
+                    <span>Features</span>
+
+                    <ChevronDown
+                      className={cn(
+                        "h-6 w-6 transition-transform",
+                        showFeatures && "rotate-180"
+                      )}
+                    />
+                  </button>
+
+                  {showFeatures && (
+                    <div className="max-h-[45vh] overflow-y-auto border-y bg-slate-50 px-4 py-3">
+                      <div className="space-y-2">
+                        {features.map((feature) => {
+                          const Icon = feature.icon;
+
+                          return (
+                            <Link
+                              key={feature.title}
+                              href={feature.href}
+                              className="flex items-start gap-3 rounded-lg p-3 hover:bg-white"
+                              onClick={() => setOpen(false)}
+                            >
+                              <div className="shrink-0 rounded-md bg-blue-700 p-2">
+                                <Icon className="h-5 w-5 text-white" />
+                              </div>
+
+                              <div>
+                                <h5 className="mb-1 text-sm font-extrabold">
+                                  {feature.title}
+                                </h5>
+
+                                <p className="text-xs font-medium leading-relaxed text-muted-foreground">
+                                  {feature.description}
+                                </p>
+                              </div>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Pricing */}
+                  <Link
+                    href="/#pricing"
+                    className="block px-5 py-3 text-lg font-bold hover:bg-blue-50"
+                    onClick={() => setOpen(false)}
+                  >
+                    Pricing
+                  </Link>
+
+                  {/* How It Works */}
+                  <Link
+                    href="/How-it-works"
+                    className="block px-5 py-3 text-lg font-bold hover:bg-blue-50"
+                    onClick={() => setOpen(false)}
+                  >
+                    How it works
+                  </Link>
+                </div>
+
+                {/* Mobile Actions */}
+                <div className="border-t bg-white p-5">
+                  <div className="grid gap-3">
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="h-12 w-full text-base font-bold"
+                      onClick={() => setOpen(false)}
+                    >
+                      <Link href="/login">Log in</Link>
+                    </Button>
+
+                    <Button
+                      asChild
+                      className="h-12 w-full bg-blue-700 text-base font-bold hover:bg-blue-800"
+                      onClick={() => setOpen(false)}
+                    >
+                      <Link href="/contact-us">Book Demo</Link>
+                    </Button>
+                  </div>
                 </div>
               </div>
             </SheetContent>
           </Sheet>
         </div>
-      </header>
+      </div>
+    </header>
   );
 }

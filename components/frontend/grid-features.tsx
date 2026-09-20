@@ -1,265 +1,174 @@
+"use client";
+
 import Image from "next/image";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  BookOpen,
+  Bus,
+  ClipboardList,
+  DollarSign,
+  GraduationCap,
+  MessageSquare,
+  Users,
+  ArrowUpRight,
+} from "lucide-react";
+
+import { Card, CardContent } from "@/components/ui/card";
 import SectionHeader from "./section-header";
-import { BookOpen, Bus, ClipboardList, DollarSign, GraduationCap, MessageSquare, Users } from "lucide-react";
 
 const features = [
-    {
-      title: "Student Information System",
-      description: "Centralized student data management with digital enrollment, profile tracking, and academic records in one secure location.",
-      icon: Users,
-      image: "/images/placeholder.JPG"
-    },
-        {
-      title: "Academic Excellence Suite",
-      description: "Comprehensive tools for curriculum planning, examination management, and automated grading with detailed performance analytics.",
-      icon: GraduationCap,
-      image: "/images/placeholder.JPG"
-        },
-    {
-      title: "Smart Communication Hub",
-      description: "Multi-channel messaging platform connecting teachers, parents, and students with real-time notifications and updates.",
-      icon: MessageSquare,
-      image: "/images/placeholder.JPG"
-    },
-       {
-      title: "Financial Management Center",
-      description: "Streamlined fee collection, automated billing, and comprehensive financial reporting with secure payment processing.",
-      icon: DollarSign,
-      image: "/images/placeholder.JPG"
-       },
-    {
-      title: "Staff & HR Management",
-      description: "Complete staff administration with attendance tracking, performance management, and automated payroll processing.",
-      icon: ClipboardList,
-      image: "/images/placeholder.JPG"
-    },
-    {
-      title: "Transport & Safety Control",
-      description: "Real-time fleet tracking, route optimization, and automated parent notifications for secure student transportation.",
-      icon: Bus,
-      image: "/images/placeholder.JPG"
-    },
-    {
-      title: "Resource & Facility Manager",
-      description: "Digital library system, inventory tracking, and smart scheduling tools for optimal resource utilization.",
-      icon: BookOpen,
-      image: "/images/placeholder.JPG"
-    }
-  ]
+  {
+    title: "Student Information System",
+    description:
+      "Manage student profiles, enrollment, academic records, and essential information from one secure and centralized platform.",
+    icon: Users,
+    image: "/images/enrollment.jpg",
+  },
+  {
+    title: "Academic Excellence Suite",
+    description:
+      "Plan academic activities, manage examinations, process results, and monitor student performance with powerful academic tools.",
+    icon: GraduationCap,
+    image: "/images/examsmanagement.jpg",
+  },
+  {
+    title: "Smart Communication Hub",
+    description:
+      "Keep schools, teachers, parents, and students connected through organized messaging, announcements, and timely notifications.",
+    icon: MessageSquare,
+    image: "/images/communication.jpg",
+  },
+  {
+    title: "Financial Management Center",
+    description:
+      "Simplify school fees, billing, payments, financial records, and reporting with a streamlined financial management system.",
+    icon: DollarSign,
+    image: "/images/financialrecords.jpg",
+  },
+  {
+    title: "Staff & HR Management",
+    description:
+      "Manage staff information, attendance, responsibilities, performance, and other essential administrative processes efficiently.",
+    icon: ClipboardList,
+    image: "/images/hr.jpg",
+  },
+  {
+    title: "Transport & Safety Control",
+    description:
+      "Organize school transportation, routes, vehicles, and safety operations while keeping parents informed about transport activities.",
+    icon: Bus,
+    image: "/images/bus.jpg",
+  },
+   {
+    title: "Break Period",
+    description:
+      "Student lunch, socialization, and safety operations during school hours.",
+    icon: Bus,
+    image: "/images/lunch.jpg",
+  },
+  {
+    title: "Resource & Facility Manager",
+    description:
+      "Manage school resources, facilities, libraries, inventory, schedules, and other shared assets from one organized system.",
+    icon: BookOpen,
+    image: "/images/biotechnology.jpg",
+  },
+];
 
 export default function GridFeatures() {
   return (
-    <section className="w-full py-12 md:py-24 lg:py-32 bg-background">
-      <div className="container max-w-6xl mx-auto px-4 md:px-6">
-        
-               <SectionHeader title="Features" 
-               heading="All-in-One School Management Platform"
-               description="Streamline your entire school operatiions with our 
-               comprehensive suite of integrated modules designed specifically for 
-               modern educational institutions"
-               />
-<div className="grid md:grid-cols-2 gap-6 lg:gap-10 mt-12">
-
-  {/* AI Video Editing Card */}
-
-          <Card className="relative overflow-hidden">
-            <CardHeader>
-              <CardTitle className="text-2xl">
-                {features [0].title}
-              </CardTitle>
-              <p className="text-muted-foreground">
-                {features [0].description}
-              </p>
-            </CardHeader>
-<CardContent>
-  <div className="relative bg-muted rounded-lg p-2">
-    <div className="absolute left-0 top-0 bottom-0 w-16 bg-background/95 border-r flex flex-col gap-2 p-2">
-      {Array.from({ length: 8 }).map((_, i) => (
-        <div
-          key={i}
-          className="w-full aspect-square rounded bg-muted-foreground/10 flex items-center justify-center"
+    <section className="relative flex min-h-[82vh] w-full items-center overflow-hidden bg-gradient-to-br from-background via-background to-blue-50/70 py-14 sm:py-16 md:py-20 lg:min-h-[88vh] lg:py-24">
+      {/* Decorative background elements */}
+      <div
+        className="pointer-events-none absolute -left-32 top-0 h-80 w-80 rounded-full bg-blue-700/10 blur-3xl sm:h-96 sm:w-96"
+        aria-hidden="true"
+      />
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8 lg:px-10">
+        {/* Section Header */}
+        <SectionHeader
+          title="Powerful Features"
+          heading="Everything Your School Needs in One Platform"
+          description="Streamline school administration, academics, communication, finance, and daily operations with an integrated platform built for modern educational institutions."
         />
-      ))}
-      
-</div>
-<Image
-  src={features[0].image}
-  width={600}
-  height={400}
-  alt={features[0].title}
-  className="rounded w-full"
-/>
-</div>
-</CardContent>
-</Card>
- {/* AI Video Generation Card */}
-<Card>
-  <CardHeader>
-    <CardTitle className="text-2xl">
-        {features [1].title}
-          </CardTitle>
-            <p className="text-muted-foreground">
-               {features [1].description}
-              </p>
-  </CardHeader>
 
-<CardContent className="space-y-4">
-<Image
-  src={features[1].image}
-  width={600}
-  height={400}
-  alt={features[1].title}
-  className="rounded w-full"
-/>
-          {/* Image */}
-       </CardContent>
-          </Card>
+        {/* Feature Grid */}
+        <div className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2 md:gap-6 lg:mt-14 lg:gap-8">
+          {features.map((feature, index) => {
+            const Icon = feature.icon;
+
+            return (
+              <Card
+                key={feature.title}
+                className={`group relative overflow-hidden border-gray-200 bg-background shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-blue-900/10 ${
+                  index === 0
+                    ? "md:col-span-2"
+                    : index === features.length - 1
+                      ? "md:col-span-2"
+                      : ""
+                }`}
+              >
+                <CardContent>
+                  {/* Image */}
+                  <div
+                    className={`relative overflow-hidden bg-muted ${
+                      index === 0 || index === features.length - 1
+                        ? "aspect-[16/7] sm:aspect-[16/6]"
+                        : "aspect-[16/10]"
+                    }`}
+                  >
+                    <Image
+                      src={feature.image}
+                      alt={`${feature.title} preview`}
+                      fill
+                      sizes={
+                        index === 0 || index === features.length - 1
+                          ? "(max-width: 768px) 100vw, 90vw"
+                          : "(max-width: 768px) 100vw, 50vw"
+                      }
+                      className="object-container object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+
+                    {/* Image Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/5 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-80" />
+
+                    {/* Feature Number */}
+                    <div className="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-blue-700 text-xs font-extrabold text-white shadow-lg backdrop-blur-sm sm:left-5 sm:top-5 sm:h-10 sm:w-10">
+                      {String(index + 1).padStart(2, "0")}
+                    </div>
+
+                    {/* Icon */}
+                    <div className="absolute bottom-4 left-4 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-700 text-white shadow-lg shadow-blue-950/20 sm:bottom-5 sm:left-5 sm:h-12 sm:w-12">
+                      <Icon className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2.5} />
+                    </div>
+                  </div>
+
+                  {/* Content */}
+                  <div className="p-5 sm:p-6 md:p-7">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="min-w-0">
+                        <h3 className="text-xl font-extrabold leading-tight tracking-tight text-foreground sm:text-2xl">
+                          {feature.title}
+                        </h3>
+
+                        <p className="mt-3 text-sm font-bold leading-6 text-muted-foreground sm:text-base sm:leading-7">
+                          {feature.description}
+                        </p>
+                      </div>
+
+                      {/* Arrow */}
+                      <div className="hidden shrink-0 rounded-full border border-gray-200 p-2 text-gray-400 transition-all duration-300 group-hover:border-blue-700 group-hover:bg-blue-700 group-hover:text-white sm:block">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </div>
+                    </div>
+
+                    {/* Bottom Accent */}
+                    <div className="mt-5 h-1 w-10 rounded-full bg-blue-700 transition-all duration-500 group-hover:w-20" />
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
-
-<div className="grid md:grid-cols-2 gap-6 lg:gap-10 mt-12">
-          {/* AI Video Editing Card */}
-          <Card className="relative overflow-hidden">
-            <CardHeader>
-              <CardTitle className="text-2xl">
-                {features [2].title}
-              </CardTitle>
-              <p className="text-muted-foreground">
-                {features [2].description}
-              </p>
-            </CardHeader>
-<CardContent>
-  <div className="relative bg-muted rounded-lg p-2">
-    <div className="absolute left-0 top-0 bottom-0 w-16 bg-background/95 border-r flex flex-col gap-2 p-2">
-      {Array.from({ length: 8 }).map((_, i) => (
-        <div
-          key={i}
-          className="w-full aspect-square rounded bg-muted-foreground/10 flex items-center justify-center"
-        />
-      ))}
-      
-</div>
-<Image
-  src={features[2].image}
-  width={600}
-  height={400}
-  alt={features[2].title}
-  className="rounded w-full"
-/>
-</div>
-</CardContent>
-</Card>
-
- {/* AI Video Generation Card */}
-<Card>
-  <CardHeader>
-    <CardTitle className="text-2xl">
-        {features [3].title}
-          </CardTitle>
-            <p className="text-muted-foreground">
-               {features [3].description}
-              </p>
-  </CardHeader>
-
-<CardContent className="space-y-4">
-<Image
-  src={features[3].image}
-  width={600}
-  height={400}
-  alt={features[3].title}
-  className="rounded w-full"
-/>
-          {/* Image */}
-       </CardContent>
-          </Card>
-        </div>
-
-<div className="grid md:grid-cols-2 gap-6 lg:gap-10 mt-12">
-  {/* AI Video Editing Card */}
-    <Card className="relative overflow-hidden">         
-    </Card>
-
- {/* AI Video Generation Card */}
-<Card>
-  <CardHeader>
-    <CardTitle className="text-2xl">
-        {features [4].title}
-          </CardTitle>
-            <p className="text-muted-foreground">
-               {features [4].description}
-              </p>
-  </CardHeader>
-
-<CardContent className="space-y-4">
-<Image
-  src={features[4].image}
-  width={600}
-  height={400}
-  alt={features[4].title}
-  className="rounded w-full"
-/>
-          {/* Image */}
-       </CardContent>
-          </Card>
-        </div>
-
-<div className="grid md:grid-cols-2 gap-6 lg:gap-10 mt-12">
-          {/* AI Video Editing Card */}
-          <Card className="relative overflow-hidden">
-            <CardHeader>
-              <CardTitle className="text-2xl">
-                {features [5].title}
-              </CardTitle>
-              <p className="text-muted-foreground">
-                {features [5].description}
-              </p>
-            </CardHeader>
-<CardContent>
-  <div className="relative bg-muted rounded-lg p-2">
-    <div className="absolute left-0 top-0 bottom-0 w-16 bg-background/95 border-r flex flex-col gap-2 p-2">
-      {Array.from({ length: 8 }).map((_, i) => (
-        <div
-          key={i}
-          className="w-full aspect-square rounded bg-muted-foreground/10 flex items-center justify-center"
-        />
-      ))}
-      
-</div>
-<Image
-  src={features[5].image}
-  width={600}
-  height={400}
-  alt={features[5].title}
-  className="rounded w-full"
-/>
-</div>
-</CardContent>
-</Card>
-
- {/* AI Video Generation Card */}
-<Card>
-  <CardHeader>
-    <CardTitle className="text-2xl">
-        {features [6].title}
-          </CardTitle>
-            <p className="text-muted-foreground">
-               {features [6].description}
-              </p>
-  </CardHeader>
-
-<CardContent className="space-y-4">
-<Image
-  src={features[6].image}
-  width={600}
-  height={400}
-  alt={features[6].title}
-  className="rounded w-full"
-/>
-          {/* Image */}
-       </CardContent>
-          </Card>
-        </div>
-        </div>
+      </div>
     </section>
   );
 }

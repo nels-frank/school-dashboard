@@ -4,8 +4,6 @@ import HeroSection from '@/components/frontend/hero-section';
 import LogoCloud from '@/components/frontend/logo-cloud';
 import Pricing from '@/components/frontend/pricing';
 import TabbedFeatures from '@/components/frontend/tabbed-features';
-
-
 import React from 'react'
 
 export default function Home() {
@@ -15,11 +13,10 @@ export default function Home() {
       <LogoCloud />
       <DashboardPreview />
       <GridFeatures />
-      <TabbedFeatures />
+      {/* <TabbedFeatures /> */}
+      <div id="pricing">
       <Pricing />
+      </div>
     </main>
   );
-  <div className="bg-red-500 text-white p-4">
-  Tailwind Test
-</div>
 }

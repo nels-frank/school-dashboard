@@ -3,11 +3,6 @@
 import * as React from "react";
 import {
   ArrowRight,
-  BookOpen,
-  Users,
-  Calendar,
-  TrendingUp,
-  Clock,
   LayoutGrid,
 } from "lucide-react";
 import {
@@ -24,11 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { getServerUser } from "@/actions/auth";
-import { WelcomeBanner } from "@/components/dashboard/welcome-message";
-import { redirect } from "next/navigation";
 import { Analytics } from "@/actions/analytics";
-import { title } from "process";
 
 const attendanceData = [
   { name: "Mon", value: 92 },
